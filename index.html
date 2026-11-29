@@ -2308,8 +2308,8 @@ html body>header.dw-dashboard-header .dw-dashboard-brand-copy span{
 
 <style id="dd-splash-refresh">
 #dwLaunchSplash{background:linear-gradient(145deg,#0877d1 0%,#0755a5 55%,#003d82 100%)!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:20px!important}
-#dwLaunchSplash .dw-hero-window{position:relative!important;inset:auto!important;width:min(86vw,430px)!important;height:min(48vh,360px)!important;background:transparent!important;overflow:visible!important}
-#dwLaunchSplash .dw-hero-art{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;mix-blend-mode:screen!important;filter:drop-shadow(0 14px 22px #00254d50)!important}
+#dwLaunchSplash .dw-hero-window{position:relative!important;inset:auto!important;width:min(82vw,330px)!important;height:min(42vh,290px)!important;background:transparent!important;overflow:visible!important;filter:none!important;backdrop-filter:none!important}
+#dwLaunchSplash .dw-hero-art{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;mix-blend-mode:normal!important;filter:none!important;opacity:1!important;image-rendering:auto!important;transform:none!important}
 #dd-splash-tagline{color:#fff;text-align:center;font-family:system-ui,-apple-system,Arial,sans-serif;font-size:clamp(22px,6vw,32px);font-weight:900;letter-spacing:.3px;padding:0 18px;text-shadow:0 3px 12px #003b7a;animation:ddTaglineIn 1.1s ease both,ddTaglinePulse 2.2s ease-in-out 1.1s infinite}
 #dd-splash-tagline span{display:block;font-size:clamp(13px,3.8vw,17px);font-weight:650;letter-spacing:2px;margin-top:8px;opacity:.92}
 @keyframes ddTaglineIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
@@ -2343,7 +2343,9 @@ html,body{background:#f5f9ff!important;padding-bottom:calc(100px + env(safe-area
 .dw-bottom-nav button.active{background:#e5f3ff!important;color:#0877d8!important}
 /* Requested cleanup: remove header logo and keep splash artwork crisp */
 .dw-dashboard-header img.dw-dashboard-logo,.bb-brand-lockup>img.dw-dashboard-logo{display:none!important}
-.dw-launch-splash .dw-hero-art{filter:none!important;mix-blend-mode:normal!important;image-rendering:auto!important;object-fit:contain!important;object-position:center!important;opacity:1!important}
+.dw-launch-splash .dw-hero-art{display:block!important;filter:none!important;mix-blend-mode:normal!important;image-rendering:auto!important;object-fit:contain!important;object-position:center!important;opacity:1!important;transform:none!important;max-width:100%!important}
+#dwLaunchSplash .dw-hero-window{width:min(82vw,330px)!important;height:min(42vh,290px)!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#dwLaunchSplash .dw-hero-art{width:100%!important;height:100%!important;filter:none!important;mix-blend-mode:normal!important;object-fit:contain!important;object-position:center!important;opacity:1!important}
 .dw-launch-splash .dw-hero-window{filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 /* Header should show the animated bike GIF, not the static app logo */
 .dw-dashboard-header img.dw-dashboard-logo,.bb-brand-lockup>img.dw-dashboard-logo{display:block!important;width:90px!important;height:66px!important;max-width:32vw!important;object-fit:contain!important;object-position:center!important;filter:none!important;animation:none!important;transform:none!important;opacity:1!important}
