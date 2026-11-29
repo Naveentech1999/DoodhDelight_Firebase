@@ -1,4 +1,4 @@
-const CACHE='doodh-delight-firebase-v12';
+const CACHE='doodh-delight-firebase-v13';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./assets/file_00000000bbc881faa3a1ee7fa066109c.png','./assets/file_00000000bbc881faa3a1ee7fa066109c.png','./assets/file_00000000bbc881faa3a1ee7fa066109c.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim()});
