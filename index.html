@@ -2315,6 +2315,26 @@ html body>header.dw-dashboard-header .dw-dashboard-brand-copy span{
 @keyframes ddTaglineIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @keyframes ddTaglinePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 @media(prefers-reduced-motion:reduce){#dd-splash-tagline{animation:none}}
+</style><style id="dd-footer-final-fix">
+:root{--bb-blue:#0877D8!important}
+html,body{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+.dw-bottom-nav{
+ position:fixed!important;z-index:1500!important;left:0!important;right:0!important;bottom:0!important;
+ width:100%!important;max-width:none!important;margin:0!important;
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;
+ border-radius:18px 18px 0 0!important;border:1px solid #dcecff!important;border-bottom:0!important;
+ background:linear-gradient(180deg,#fff 0%,#f2f8ff 100%)!important;
+ box-shadow:0 -6px 24px #0755a51c!important;backdrop-filter:blur(18px)!important;
+ animation:ddFooterRise .38s ease-out both!important
+}
+.dw-bottom-nav button{color:#6f8194!important;transition:background .22s ease,color .22s ease,transform .22s ease!important}
+.dw-bottom-nav button.active{background:#e6f3ff!important;color:#0877d8!important}
+.dw-bottom-nav button.active .dw-nav-icon{animation:ddFooterIcon .65s ease-out both!important}
+.dw-bottom-nav button:active{transform:scale(.94)!important}
+@keyframes ddFooterRise{from{transform:translateY(18px);opacity:.65}to{transform:translateY(0);opacity:1}}
+@keyframes ddFooterIcon{0%{transform:translateY(0) scale(.85)}55%{transform:translateY(-4px) scale(1.1)}100%{transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.dw-bottom-nav,.dw-bottom-nav button.active .dw-nav-icon{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="dw-launch-splash" id="dwLaunchSplash" role="status" aria-label="Loading">
  <div class="dw-hero-window"><img class="dw-hero-art" src="https://raw.githubusercontent.com/Naveentech1999/Milk-Attendance-APP/main/assets/milk-delivery-rider.gif.gif?v=74" alt="Milk delivery rider animation"></div>
