@@ -4,14 +4,14 @@
   "description": "Milk delivery attendance and billing",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#fffaf6",
-  "theme_color": "#fc8019",
+  "background_color": "#0877d8",
+  "theme_color": "#0877d8",
   "icons": [
     {
       "src": "./assets/file_000000007ec88246a54cf04c53a5d9c0.png",
       "sizes": "any",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
