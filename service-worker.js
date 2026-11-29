@@ -1,5 +1,5 @@
-const CACHE='doodh-delight-firebase-v9';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./assets/doodh-icon-192.png','./assets/milkboy-blue-app-icon.svg','./assets/file_00000000303082119bf95c08cca884c1.gif'];
+const CACHE='doodh-delight-firebase-v10';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./assets/doodh-icon-192.png','./assets/milkboy-blue-app-icon.svg','./assets/milk_delivery_scooter_transparent-1.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==self.location.origin)return;e.respondWith((async()=>{if(e.request.mode==='navigate'){try{const r=await fetch(e.request,{cache:'no-store'});if(r.ok)caches.open(CACHE).then(c=>c.put(e.request,r.clone()));return r}catch{return (await caches.match(e.request))||caches.match('./index.html')}}const c=await caches.match(e.request);if(c)return c;const r=await fetch(e.request);if(r.ok)caches.open(CACHE).then(x=>x.put(e.request,r.clone()));return r})())});
