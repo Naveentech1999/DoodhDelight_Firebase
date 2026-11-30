@@ -2915,37 +2915,26 @@ function showReceiptPreview(url,x,m){
  let touchStart=0;stage.addEventListener('touchstart',e=>touchStart=e.changedTouches[0].clientX,{passive:true});stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchStart;if(Math.abs(dx)>45)showPage(page+(dx<0?1:-1))},{passive:true});showPage(0);
  function closePreview(){modal.remove();URL.revokeObjectURL(url)}
  modal.querySelectorAll('.receipt-close').forEach(button=>button.onclick=closePreview);modal.addEventListener('click',event=>{if(event.target===modal)closePreview()});
- let shareStep=0;
  modal.querySelector('#shareReceiptNow').onclick=async function(){
   if(!navigator.share||!navigator.canShare){say('This browser does not support sharing image files.');return}
-  const button=this;button.disabled=true;
+  const button=this;button.disabled=true;button.textContent='Preparing both images…';
   try{
    const safe=encodeURIComponent(x.c.name).replaceAll('%','-');
-   let blob,fileName,shareTitle,shareText;
-   if(shareStep===0){
-    button.textContent='Preparing receipt…';
-    const response=await fetch(url);blob=await response.blob();
-    fileName='Doodhwala-'+safe+'-'+m+'-Receipt.png';shareTitle='Monthly milk bill receipt';shareText='Monthly bill receipt for '+x.c.name;
-   }else{
-    button.textContent='Preparing payment page…';
-    const paymentPage=modal.querySelector('.dw-page-two');
-    const paymentCanvas=await html2canvas(paymentPage,{backgroundColor:'#fff',scale:2,useCORS:true,logging:false});
-    blob=await new Promise(resolve=>paymentCanvas.toBlob(resolve,'image/png'));
-    if(!blob)throw Error('Payment page image creation failed');
-    fileName='Doodhwala-'+safe+'-'+m+'-Payment.png';shareTitle='PhonePe payment page';shareText='Payment page for '+x.c.name;
-   }
-   const file=new File([blob],fileName,{type:'image/png'});
-   if(!navigator.canShare({files:[file]})){say('This browser cannot share image files.');return}
-   await navigator.share({files:[file],title:shareTitle,text:shareText});
-   if(shareStep===0){
-    shareStep=1;showPage(1);button.textContent='Share Page 2 · Payment';
-    say('Receipt shared. Slide to Page 2 and tap Share Page 2 to send the payment image.');
-   }else{
-    shareStep=0;showPage(0);button.textContent='Share Page 1 · Receipt';
-    say('Payment page shared. Both images have now been shared one after another.');
-   }
-  }catch(err){if(err.name!=='AbortError')say('Image sharing failed: '+err.message)}
-  finally{button.disabled=false;if(shareStep===0)button.textContent='Share Page 1 · Receipt';else button.textContent='Share Page 2 · Payment'}
+   const response=await fetch(url),receiptBlob=await response.blob();
+   const paymentPage=modal.querySelector('.dw-page-two');
+   const paymentCanvas=await html2canvas(paymentPage,{backgroundColor:'#fff',scale:2,useCORS:true,logging:false});
+   const paymentBlob=await new Promise(resolve=>paymentCanvas.toBlob(resolve,'image/png'));
+   if(!paymentBlob)throw Error('Payment image could not be created');
+   const files=[
+    new File([receiptBlob],'Doodhwala-'+safe+'-'+m+'-Receipt.png',{type:'image/png'}),
+    new File([paymentBlob],'Doodhwala-'+safe+'-'+m+'-Payment.png',{type:'image/png'})
+   ];
+   if(!navigator.canShare({files})){say('This phone/browser cannot share two images together. Try updating your browser.');return}
+   await navigator.share({files,title:'Monthly bill and payment images',text:'Monthly milk bill for '+x.c.name+'\n\nSlide to the next image to make payment.'});
+   showPage(0);button.textContent='Share both pages';
+   say('Both images shared together with payment instruction.');
+  }catch(err){if(err.name!=='AbortError')say('Sharing both images failed: '+err.message)}
+  finally{button.disabled=false;button.textContent='Share both pages'}
  };
 }
 async function downloadCustomerBill(x,m){
