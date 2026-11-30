@@ -2915,27 +2915,36 @@ function showReceiptPreview(url,x,m){
  let touchStart=0;stage.addEventListener('touchstart',e=>touchStart=e.changedTouches[0].clientX,{passive:true});stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchStart;if(Math.abs(dx)>45)showPage(page+(dx<0?1:-1))},{passive:true});showPage(0);
  function closePreview(){modal.remove();URL.revokeObjectURL(url)}
  modal.querySelectorAll('.receipt-close').forEach(button=>button.onclick=closePreview);modal.addEventListener('click',event=>{if(event.target===modal)closePreview()});
- modal.querySelector('#shareReceiptNow').onclick=async function(){
+ const shareButton=modal.querySelector('#shareReceiptNow');
+ shareButton.disabled=true;shareButton.textContent='Preparing images…';
+ const shareFilesPromise=(async()=>{
+  const safe=encodeURIComponent(x.c.name).replaceAll('%','-');
+  const response=await fetch(url),receiptBlob=await response.blob();
+  const paymentPage=modal.querySelector('.dw-page-two');
+  const paymentCanvas=await html2canvas(paymentPage,{backgroundColor:'#fff',scale:Math.min(1.5,window.devicePixelRatio||1),useCORS:true,logging:false,imageTimeout:8000});
+  const paymentBlob=await new Promise(resolve=>paymentCanvas.toBlob(resolve,'image/png'));
+  if(!paymentBlob)throw Error('Payment image could not be created');
+  return [
+   new File([receiptBlob],'Doodhwala-'+safe+'-'+m+'-Receipt.png',{type:'image/png'}),
+   new File([paymentBlob],'Doodhwala-'+safe+'-'+m+'-Payment.png',{type:'image/png'})
+  ];
+ })();
+ let shareFiles=null;
+ shareFilesPromise.then(files=>{
+  shareFiles=files;
+  if(!navigator.canShare||!navigator.canShare({files})){shareButton.disabled=false;shareButton.textContent='Share both pages';say('This phone/browser cannot share two images together.');return}
+  shareButton.disabled=false;shareButton.textContent='Share both pages';
+ }).catch(err=>{shareButton.disabled=false;shareButton.textContent='Retry preparing images';say('Image preparation failed: '+err.message)});
+ shareButton.onclick=function(){
   if(!navigator.share||!navigator.canShare){say('This browser does not support sharing image files.');return}
-  const button=this;button.disabled=true;button.textContent='Preparing both images…';
+  if(!shareFiles){say('Images are still preparing. Please wait a moment.');return}
+  if(!navigator.canShare({files:shareFiles})){say('This phone/browser cannot share both images together.');return}
+  shareButton.disabled=true;shareButton.textContent='Opening share…';
   try{
-   const safe=encodeURIComponent(x.c.name).replaceAll('%','-');
-   const response=await fetch(url),receiptBlob=await response.blob();
-   const paymentPage=modal.querySelector('.dw-page-two');
-   const paymentCanvas=await html2canvas(paymentPage,{backgroundColor:'#fff',scale:2,useCORS:true,logging:false});
-   const paymentBlob=await new Promise(resolve=>paymentCanvas.toBlob(resolve,'image/png'));
-   if(!paymentBlob)throw Error('Payment image could not be created');
-   const files=[
-    new File([receiptBlob],'Doodhwala-'+safe+'-'+m+'-Receipt.png',{type:'image/png'}),
-    new File([paymentBlob],'Doodhwala-'+safe+'-'+m+'-Payment.png',{type:'image/png'})
-   ];
-   if(!navigator.canShare({files})){say('This phone/browser cannot share two images together. Try updating your browser.');return}
-   await navigator.share({files,title:'Monthly bill and payment images',text:'Monthly milk bill for '+x.c.name+'\n\nSlide to the next image to make payment.'});
-   showPage(0);button.textContent='Share both pages';
-   say('Both images shared together with payment instruction.');
-  }catch(err){if(err.name!=='AbortError')say('Sharing both images failed: '+err.message)}
-  finally{button.disabled=false;button.textContent='Share both pages'}
- };
+   const sharePromise=navigator.share({files:shareFiles,title:'Monthly bill and payment images',text:'Monthly milk bill for '+x.c.name+'\\n\\nSlide to the next image to make payment.'});
+   sharePromise.then(()=>{showPage(0);say('Both images shared together with payment instruction.')}).catch(err=>{if(err.name!=='AbortError')say('Sharing failed: '+err.message)}).finally(()=>{shareButton.disabled=false;shareButton.textContent='Share both pages'});
+  }catch(err){say('Sharing failed: '+err.message);shareButton.disabled=false;shareButton.textContent='Share both pages'}
+ };;
 }
 async function downloadCustomerBill(x,m){
  if(!window.html2canvas){say('Bill image library is unavailable. Check your internet connection and reload.');return}
