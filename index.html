@@ -2353,7 +2353,94 @@ html,body{background:#f5f9ff!important;padding-bottom:calc(100px + env(safe-area
 .dw-launch-splash .dw-hero-window{filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 /* Header should show the animated bike GIF, not the static app logo */
 .dw-dashboard-header img.dw-dashboard-logo,.bb-brand-lockup>img.dw-dashboard-logo{display:block!important;width:90px!important;height:66px!important;max-width:32vw!important;object-fit:contain!important;object-position:center!important;filter:none!important;animation:none!important;transform:none!important;opacity:1!important}
-</style></head><body>
+</style>
+<style id="nb-premium-ui-redesign-2026">
+/* NB Milk Delivery — premium blue redesign (CSS-only, functionality unchanged) */
+:root{--nb-navy:#103b66;--nb-blue:#0877d8;--nb-blue2:#2493ef;--nb-sky:#eaf5ff;--nb-canvas:#f4f8fc;--nb-ink:#172f47;--nb-muted:#6c8196;--nb-line:#dce8f3;--nb-white:#fff;--nb-shadow:0 8px 24px rgba(16,59,102,.07)}
+html,body{background:var(--nb-canvas)!important;color:var(--nb-ink)!important;font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif!important}
+body{font-size:14px!important;padding-bottom:calc(98px + env(safe-area-inset-bottom))!important}
+header.dw-dashboard-header{min-height:86px!important;padding:12px 16px!important;border-radius:0 0 22px 22px!important;background:linear-gradient(118deg,#082e52 0%,#0c5595 56%,#1685df 100%)!important;box-shadow:0 8px 24px rgba(8,61,112,.18)!important}
+header.dw-dashboard-header:before,header.dw-dashboard-header:after{opacity:.16!important}
+header.dw-dashboard-header .bb-brand-lockup{gap:12px!important}
+header.dw-dashboard-header img.dw-dashboard-logo{width:74px!important;height:62px!important;max-width:30vw!important;object-fit:contain!important}
+.dw-dashboard-brand-copy strong{font-size:21px!important;letter-spacing:-.55px!important;font-weight:900!important}
+.dw-dashboard-brand-copy span{font-size:11px!important;letter-spacing:.25px!important;color:#d8edff!important}
+main{width:min(100% - 28px,1120px)!important;max-width:1120px!important;padding:16px 0 26px!important}
+.ref-page-heading{margin:7px 2px 16px!important;align-items:center!important}
+.ref-page-heading h2,#homeGreeting{font-size:clamp(21px,5vw,27px)!important;font-weight:900!important;letter-spacing:-.7px!important;color:var(--nb-navy)!important;line-height:1.2!important}
+.ref-page-heading p{color:var(--nb-muted)!important;font-size:12px!important;margin-top:5px!important}
+.bar:has(#date){border:1px solid var(--nb-line)!important;border-radius:16px!important;background:#fff!important;padding:10px 12px!important;box-shadow:var(--nb-shadow)!important}
+.field,select.field,input.field{border:1px solid #cbdbea!important;border-radius:12px!important;background:#fff!important;color:var(--nb-ink)!important;min-height:43px!important}
+.field:focus,.qty:focus{border-color:var(--nb-blue)!important;box-shadow:0 0 0 3px rgba(8,119,216,.12)!important;outline:0!important}
+button{border:1px solid var(--nb-line)!important;border-radius:12px!important;background:#fff!important;color:var(--nb-ink)!important;min-height:40px!important;font-weight:750!important;box-shadow:0 2px 5px rgba(16,59,102,.04)!important;transition:transform .16s,box-shadow .16s,background .16s!important}
+button:hover{box-shadow:0 5px 14px rgba(16,59,102,.09)!important;transform:translateY(-1px)}
+button:active{transform:scale(.97)!important}
+button.primary,.primary,.dw-primary-button,#daily #previewDaily,#monthly button.primary,#settings button.primary{background:linear-gradient(115deg,#0877d8,#1689e7)!important;color:#fff!important;border-color:#0877d8!important;box-shadow:0 5px 13px rgba(8,119,216,.18)!important}
+.metrics{gap:11px!important;margin:14px 0 18px!important}
+.metric{min-height:94px!important;padding:15px!important;border:1px solid var(--nb-line)!important;border-radius:17px!important;background:linear-gradient(145deg,#fff,#f8fbff)!important;box-shadow:0 4px 14px rgba(16,59,102,.055)!important}
+.metric:before,.metric:after{background:#e8f4ff!important;opacity:.8!important}
+.metric small{font-size:10px!important;font-weight:800!important;letter-spacing:.4px!important;text-transform:uppercase!important;color:var(--nb-muted)!important}
+.metric b{font-size:25px!important;color:var(--nb-navy)!important;font-weight:900!important;letter-spacing:-.6px!important;margin-top:8px!important}
+.dw-heritage-feature{border:1px solid #cfe4f6!important;border-radius:20px!important;overflow:hidden!important;background:#eaf5ff!important;box-shadow:0 8px 22px rgba(16,59,102,.08)!important;margin:4px 0 19px!important}
+.dw-heritage-feature img{display:block!important;width:100%!important;max-height:300px!important;object-fit:cover!important;object-position:center!important}
+.ref-section-title{font-size:15px!important;font-weight:900!important;color:var(--nb-navy)!important;letter-spacing:-.2px!important;margin:17px 2px 7px!important}
+.dw-brand-cards{gap:12px!important;margin:10px 0 19px!important}
+.dw-brand-card{border:1px solid var(--nb-line)!important;border-radius:17px!important;box-shadow:0 4px 14px rgba(16,59,102,.055)!important;overflow:hidden!important;transition:transform .2s,box-shadow .2s!important}
+.dw-brand-card:hover{transform:translateY(-2px)!important;box-shadow:0 9px 22px rgba(16,59,102,.10)!important}
+.dw-brand-photo{background:#f5faff!important;height:118px!important}
+.dw-brand-copy{padding:11px 12px 14px!important}
+.dw-brand-copy b{color:var(--nb-navy)!important;font-size:14px!important;font-weight:900!important}
+.dw-brand-copy span{color:var(--nb-muted)!important;font-size:10px!important}
+.dw-brand-copy strong{color:var(--nb-blue)!important;font-size:20px!important;font-weight:900!important}
+.dw-brand-card.heritage .dw-brand-photo,.dw-brand-card.vijaya .dw-brand-photo,.dw-brand-card.amul .dw-brand-photo,.dw-brand-card.jersey .dw-brand-photo{background:#f4f9ff!important}
+.ref-card,.ref-quick,.ref-wide-link,.card,.monthly-shell,.monthly-share-card,.settings-card,.settings-accordion,.cloud-card{background:#fff!important;border:1px solid var(--nb-line)!important;border-radius:17px!important;box-shadow:0 4px 14px rgba(16,59,102,.055)!important}
+.ref-card{padding:16px!important}
+.ref-card-label{color:var(--nb-muted)!important;font-weight:750!important}
+.ref-big{color:var(--nb-navy)!important;font-weight:950!important}
+.ref-quick-grid{gap:11px!important}
+.ref-quick{padding:14px!important}
+.ref-quick small,.ref-quick span{color:var(--nb-muted)!important}
+.ref-quick b{color:var(--nb-navy)!important;font-weight:900!important}
+.ref-wide-link{padding:13px!important;min-height:66px!important}
+.ref-link-icon{border-radius:12px!important;background:var(--nb-sky)!important;color:var(--nb-blue)!important}
+#register .tools{margin:12px 0!important;gap:9px!important}
+#register>.actions{gap:9px!important;margin:10px 0 14px!important}
+#register>.actions button{min-height:45px!important;border-radius:12px!important}
+#list{gap:12px!important}
+.dw-customer-card{border:1px solid var(--nb-line)!important;border-radius:18px!important;box-shadow:0 4px 15px rgba(16,59,102,.06)!important;background:#fff!important}
+.dw-customer-card[open]{border-color:#b8d9f4!important;box-shadow:0 8px 22px rgba(8,119,216,.09)!important}
+.dw-customer-summary{padding:15px!important;min-height:78px!important}
+.dw-customer-head h3{color:var(--nb-navy)!important;font-weight:850!important}
+.dw-customer-head .loc{color:var(--nb-muted)!important}
+.dw-expand-hint{background:var(--nb-sky)!important}
+.dw-expand-hint:before{border-color:var(--nb-blue)!important}
+.dw-customer-content{background:#fbfdff!important;border-top:1px solid #eaf1f7!important}
+.dw-customer-content .milk-row label{background:#f6faff!important;border:1px solid #e1edf7!important;border-radius:12px!important}
+.dw-customer-content .milk-row input.qty{border:1px solid #d4e3f1!important;border-radius:10px!important;color:var(--nb-navy)!important}
+.dw-customer-content .milk-row .row-total{background:var(--nb-sky)!important;border:1px solid #d7eafa!important;color:var(--nb-navy)!important;border-radius:12px!important}
+.dw-customer-content .customer-total{border-top:1px dashed #cfe1f1!important;color:var(--nb-muted)!important}
+.dw-customer-content .customer-total b{color:var(--nb-navy)!important}
+.status.present,.dw-cust-status.present{background:#e5f3ff!important;color:#1264a7!important}
+.status.absent,.dw-cust-status.absent{background:#f0f4f8!important;color:#5d7184!important}
+#daily>.card,#monthly>.card,#settings .settings-card,#settings .settings-accordion{border-radius:17px!important;border-color:var(--nb-line)!important;box-shadow:0 4px 14px rgba(16,59,102,.055)!important}
+#daily .totgrid>div,#monthly .monthly-stat{border:1px solid var(--nb-line)!important;border-radius:13px!important;background:#f7fbff!important}
+#daily .totgrid .big,#monthly .monthly-total{color:var(--nb-navy)!important}
+#monthly .monthly-grand-total{background:linear-gradient(115deg,#0b5596,#0877d8)!important;border-radius:14px!important}
+#settings .settings-accordion-summary{color:var(--nb-navy)!important}
+#settings .settings-icon,#settings .settings-accordion-icon{background:var(--nb-sky)!important;color:var(--nb-blue)!important}
+table th{background:#f1f7fd!important;color:#56718a!important;font-weight:800!important}
+table td,table th{border-bottom:1px solid #e4edf5!important}
+.dw-bottom-nav{background:rgba(255,255,255,.96)!important;border:1px solid #dce8f3!important;border-bottom:0!important;border-radius:20px 20px 0 0!important;box-shadow:0 -7px 24px rgba(16,59,102,.10)!important;backdrop-filter:blur(18px)!important}
+.dw-bottom-nav button{border:0!important;box-shadow:none!important;color:#73879a!important;border-radius:12px!important;min-height:50px!important}
+.dw-bottom-nav button.active{background:#e8f4ff!important;color:var(--nb-blue)!important}
+.dw-bottom-nav button.active .dw-nav-icon{transform:translateY(-1px)!important}
+.orange,.ref-quick .orange{color:var(--nb-blue)!important}
+:focus-visible{outline:3px solid #85c4f5!important;outline-offset:2px!important}
+@media(min-width:760px){main{width:min(100% - 48px,1120px)!important}.dw-brand-cards{grid-template-columns:repeat(4,minmax(0,1fr))!important}.dw-brand-card{flex-direction:column!important;align-items:stretch!important}.dw-brand-photo{width:100%!important;height:128px!important;flex-basis:128px!important}.dw-bottom-nav{max-width:980px!important;left:50%!important;transform:translateX(-50%)!important;bottom:14px!important;border:1px solid var(--nb-line)!important;border-radius:20px!important}}
+@media(max-width:420px){main{width:calc(100% - 18px)!important;padding-top:10px!important}.metric{min-height:84px!important;padding:11px!important}.metric b{font-size:22px!important}.dw-brand-photo{height:105px!important}.dw-brand-card{padding:0!important}.dw-brand-copy{padding:9px!important}.dw-brand-copy strong{font-size:18px!important}.ref-page-heading h2,#homeGreeting{font-size:21px!important}}
+@media(prefers-reduced-motion:reduce){.dw-brand-card,.dw-customer-card,button,.dw-bottom-nav{animation:none!important;transition:none!important}}
+</style>
+</head><body>
 <div class="dw-launch-splash" id="dwLaunchSplash" role="status" aria-label="Loading">
  <div class="dw-hero-window"><img class="dw-hero-art" src="https://raw.githubusercontent.com/Naveentech1999/Milk-Attendance-APP/main/assets/milk-delivery-rider.gif.gif?v=74" alt="Milk delivery rider animation"></div>
 <div id="dd-splash-tagline">Fresh Milk Delivered Daily 🥛<span>FRESH • DAILY • DELIVERED</span></div>
