@@ -2941,7 +2941,7 @@ function showReceiptPreview(url,x,m){
   if(!navigator.canShare({files:shareFiles})){say('This phone/browser cannot share both images together.');return}
   shareButton.disabled=true;shareButton.textContent='Opening share…';
   try{
-   const sharePromise=navigator.share({files:shareFiles,title:'Monthly bill and payment images',text:'Monthly milk bill for '+x.c.name+'\\n\\nSlide to the next image to make payment.'});
+   const sharePromise=navigator.share({files:shareFiles,title:'Monthly bill and payment images',text:'Milk Bill Receipt'});
    sharePromise.then(()=>{showPage(0);say('Both images shared together with payment instruction.')}).catch(err=>{if(err.name!=='AbortError')say('Sharing failed: '+err.message)}).finally(()=>{shareButton.disabled=false;shareButton.textContent='Share both pages'});
   }catch(err){say('Sharing failed: '+err.message);shareButton.disabled=false;shareButton.textContent='Share both pages'}
  };;
