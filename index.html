@@ -2513,6 +2513,35 @@ table th,th{background:#FFF1B5!important;color:#604900!important}
  button,.primary{animation:none!important;transition:none!important}
 }
 </style>
+<style id="nb-yellow-footer-finish">
+.dw-bottom-nav{
+ background:linear-gradient(180deg,#FFE98A 0%,#FFD21A 100%)!important;
+ border:1px solid #E9BC00!important;border-bottom:0!important;
+ border-radius:22px 22px 0 0!important;
+ box-shadow:0 -7px 22px rgba(160,119,0,.20)!important;
+}
+.dw-bottom-nav button{
+ color:#554516!important;background:transparent!important;
+ border:0!important;box-shadow:none!important;
+ transition:background .25s ease,color .25s ease,transform .25s ease!important;
+}
+.dw-bottom-nav button.active{
+ background:#FFF9DE!important;color:#12345A!important;
+ box-shadow:0 3px 10px rgba(150,105,0,.15)!important;
+}
+.dw-bottom-nav button.active .dw-nav-icon{
+ animation:nb-footer-pop .55s ease-out both!important;
+}
+.dw-bottom-nav button:active{transform:scale(.94)!important}
+@keyframes nb-footer-pop{
+ 0%{transform:translateY(2px) scale(.88)}
+ 65%{transform:translateY(-3px) scale(1.12)}
+ 100%{transform:translateY(0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+ .dw-bottom-nav button,.dw-bottom-nav button.active .dw-nav-icon{animation:none!important;transition:none!important}
+}
+</style>
 </head><body>
 <div class="dw-launch-splash" id="dwLaunchSplash" role="status" aria-label="Loading">
  <div class="dw-hero-window"><img class="dw-hero-art" src="https://raw.githubusercontent.com/Naveentech1999/Milk-Attendance-APP/main/assets/milk-delivery-rider.gif.gif?v=74" alt="Milk delivery rider animation"></div>
