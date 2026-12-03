@@ -5,8 +5,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0877d8",
-  "theme_color": "#0877d8",
+  "background_color": "#FFFBEA",
+  "theme_color": "#FFD21A",
   "icons": [
     {
       "src": "./assets/67579-removebg-preview.png",
