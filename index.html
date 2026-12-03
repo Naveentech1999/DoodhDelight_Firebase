@@ -2450,6 +2450,69 @@ header.dw-dashboard-header{
 .dw-dashboard-brand-copy span{color:#28577e!important}
 header.dw-dashboard-header:before,header.dw-dashboard-header:after{opacity:.06!important}
 </style>
+<style id="nb-yellow-milk-theme">
+:root{
+ --nb-navy:#12345A!important;--nb-blue:#12345A!important;--nb-blue2:#24517C!important;
+ --nb-sky:#FFF4C2!important;--nb-canvas:#FFFBEA!important;--nb-ink:#172F47!important;
+ --nb-muted:#6C7180!important;--nb-line:#F0D978!important;
+ --bb-blue:#EAB900!important;--bb-blue-deep:#D5A600!important;--bb-blue-pale:#FFF4C2!important;
+ --dd-red:#F4C400!important;--dd-red-dark:#DDAF00!important;--dd-red-soft:#FFF5CC!important;
+}
+html,body{background:#FFFBEA!important;color:#172F47!important}
+header.dw-dashboard-header{
+ background:linear-gradient(110deg,#FFD21A 0%,#FFC400 58%,#FFE36A 100%)!important;
+ box-shadow:0 7px 22px rgba(146,105,0,.18)!important;border-bottom:1px solid #E8B500!important
+}
+header.dw-dashboard-header .dw-dashboard-brand-copy strong,
+header.dw-dashboard-header .dw-dashboard-brand-copy span{color:#12345A!important;text-shadow:none!important}
+#dwLaunchSplash{background:linear-gradient(145deg,#FFE36A 0%,#FFC400 55%,#F2B900 100%)!important}
+#dd-splash-tagline{color:#12345A!important;text-shadow:0 2px 8px rgba(255,255,255,.45)!important}
+button{
+ color:#12345A!important;border-color:#E8C342!important;
+ transition:background .25s ease,color .25s ease,transform .22s ease,box-shadow .25s ease!important
+}
+button.primary,.primary,.dw-primary-button,.yes,#today,
+#daily #previewDaily,#monthly button.primary,#settings button.primary{
+ color:#12345A!important;background:linear-gradient(115deg,#FFD928 0%,#FFC400 52%,#FFE36A 100%)!important;
+ border:1px solid #E4B400!important;box-shadow:0 5px 14px rgba(191,145,0,.22)!important;
+ background-size:180% 100%!important;animation:nb-yellow-glow 3.2s ease-in-out infinite!important
+}
+button.primary:hover,.primary:hover,.dw-primary-button:hover,.yes:hover,#today:hover,
+#daily #previewDaily:hover,#monthly button.primary:hover,#settings button.primary:hover{
+ background-position:100% 0!important;transform:translateY(-2px)!important;
+ box-shadow:0 8px 18px rgba(191,145,0,.30)!important
+}
+button:active,.primary:active{transform:scale(.97)!important}
+.tabs button.active,.dw-bottom-nav button.active{
+ background:#FFE58A!important;color:#12345A!important;border-color:#E7BC22!important
+}
+.dw-bottom-nav{
+ background:linear-gradient(180deg,#FFFDF4 0%,#FFF2B8 100%)!important;
+ border-color:#F0D978!important;box-shadow:0 -6px 22px rgba(146,105,0,.13)!important
+}
+.dw-bottom-nav button{color:#6E6240!important}
+.dw-bottom-nav button.active{color:#12345A!important}
+#date,.field,input,select,textarea{
+ border-color:#EBD77F!important
+}
+.field:focus,input:focus,select:focus,textarea:focus{
+ border-color:#D8A900!important;box-shadow:0 0 0 3px rgba(255,196,0,.20)!important
+}
+.ref-page-heading h2,.ref-section-title,#homeGreeting{color:#12345A!important}
+.dw-heritage-feature{border-color:#F0D978!important;background:#FFF8D9!important}
+.metric,.ref-card,.ref-quick,.card,.dw-customer,.monthly-shell,.settings-accordion{
+ border-color:#F0E2AE!important
+}
+table th,th{background:#FFF1B5!important;color:#604900!important}
+#daily .totgrid>div,#monthly .monthly-stat{background:#FFF9E3!important;border-color:#F0E2AE!important}
+@keyframes nb-yellow-glow{
+ 0%,100%{box-shadow:0 4px 12px rgba(191,145,0,.18)}
+ 50%{box-shadow:0 6px 18px rgba(191,145,0,.32)}
+}
+@media(prefers-reduced-motion:reduce){
+ button,.primary{animation:none!important;transition:none!important}
+}
+</style>
 </head><body>
 <div class="dw-launch-splash" id="dwLaunchSplash" role="status" aria-label="Loading">
  <div class="dw-hero-window"><img class="dw-hero-art" src="https://raw.githubusercontent.com/Naveentech1999/Milk-Attendance-APP/main/assets/milk-delivery-rider.gif.gif?v=74" alt="Milk delivery rider animation"></div>
