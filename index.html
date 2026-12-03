@@ -2566,25 +2566,7 @@ table th,th{background:#FFF1B5!important;color:#604900!important}
 #dd-splash-tagline strong{display:block!important;font-size:inherit!important;font-weight:900!important;color:#12345A!important}
 #dd-splash-tagline span{display:block!important;color:#12345A!important;font-size:clamp(17px,4.8vw,24px)!important;font-weight:650!important;letter-spacing:0!important;line-height:1.35!important;margin-top:12px!important;opacity:1!important}
 </style>
-<style id="dd-auto-hide-chrome">
-header.dw-dashboard-header,.dw-bottom-nav{
- transition:translate .28s ease,opacity .28s ease!important;
- will-change:translate;
-}
-body.dd-chrome-hidden header.dw-dashboard-header{
- translate:0 -110%!important;
- opacity:0!important;
- pointer-events:none!important;
-}
-body.dd-chrome-hidden .dw-bottom-nav{
- translate:0 115%!important;
- opacity:0!important;
- pointer-events:none!important;
-}
-@media(prefers-reduced-motion:reduce){
- header.dw-dashboard-header,.dw-bottom-nav{transition:none!important}
-}
-</style>
+
 </head><body>
 <div class="dw-launch-splash" id="dwLaunchSplash" role="status" aria-label="Loading">
  <div class="dw-hero-window"><img class="dw-hero-art" src="https://raw.githubusercontent.com/Naveentech1999/Milk-Attendance-APP/main/assets/milk-delivery-rider.gif.gif?v=74" alt="Milk delivery rider animation"></div>
@@ -3221,26 +3203,7 @@ function bindMonthlyCharges(){
   $('monthOutput').innerHTML=monthHtml();bindMonthlyCharges();say('Monthly delivery charge saved');
  });
 }
-function printPage(title,body){let w=window.open('','_blank');if(!w){say('Allow pop-ups to print or save PDF');return}w.document.write('<html><head><title>'+esc(title)+'</title><style>body{font:13px Arial;padding:24px}.bill-page{page-break-after:always;break-after:page}.bill-page:last-child{page-break-after:auto;break-after:auto}table{width:100%;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid #ddd;text-align:left}h1{color:#1769B2}</style></head><body><h1>'+esc(title)+'</h1>'+body+'<script id="dd-auto-hide-chrome">
-(()=>{
- const body=document.body;
- let idleTimer=null;
- const reveal=()=>{
-  body.classList.remove('dd-chrome-hidden');
-  if(idleTimer){clearTimeout(idleTimer);idleTimer=null;}
- };
- const hideUntilIdle=()=>{
-  body.classList.add('dd-chrome-hidden');
-  if(idleTimer)clearTimeout(idleTimer);
-  idleTimer=setTimeout(reveal,1100);
- };
- window.addEventListener('scroll',hideUntilIdle,{passive:true});
- window.addEventListener('wheel',hideUntilIdle,{passive:true});
- window.addEventListener('touchmove',hideUntilIdle,{passive:true});
- window.addEventListener('pointerdown',reveal,{passive:true});
- window.addEventListener('keydown',reveal);
-})();
-</script>
+function printPage(title,body){let w=window.open('','_blank');if(!w){say('Allow pop-ups to print or save PDF');return}w.document.write('<html><head><title>'+esc(title)+'</title><style>body{font:13px Arial;padding:24px}.bill-page{page-break-after:always;break-after:page}.bill-page:last-child{page-break-after:auto;break-after:auto}table{width:100%;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid #ddd;text-align:left}h1{color:#1769B2}</style></head><body><h1>'+esc(title)+'</h1>'+body+'
 </body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),300)}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['register','daily','monthly','downloads','settings'].forEach(id=>document.getElementById(id)?.classList.toggle('hidden',id!==b.dataset.tab));if(b.dataset.tab==='daily')renderDaily();if(b.dataset.tab==='settings')renderPrices();if(b.dataset.tab==='monthly')fillCustomerSelect();if(b.dataset.tab==='downloads'){ $('downloadMonth').value=$('month').value;renderDownloadBills()}});
 function fillCustomerSelect(){$('billCustomer').innerHTML=db.customers.map(c=>`<option value="${c.id}">${esc(c.name)} — ${esc(c.location)}</option>`).join('')}
