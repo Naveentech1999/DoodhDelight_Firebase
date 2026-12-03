@@ -2568,16 +2568,19 @@ table th,th{background:#FFF1B5!important;color:#604900!important}
 </style>
 <style id="dd-auto-hide-chrome">
 header.dw-dashboard-header,.dw-bottom-nav{
- transition:transform .28s ease,opacity .28s ease!important;
- will-change:transform;
+ transition:translate .28s ease,opacity .28s ease!important;
+ will-change:translate;
 }
 body.dd-chrome-hidden header.dw-dashboard-header{
- transform:translateY(-110%)!important;
+ translate:0 -110%!important;
+ opacity:0!important;
+ pointer-events:none!important;
 }
 body.dd-chrome-hidden .dw-bottom-nav{
- transform:translateY(115%)!important;
+ translate:0 115%!important;
+ opacity:0!important;
+ pointer-events:none!important;
 }
-body.dd-chrome-hidden .dw-bottom-nav{pointer-events:none!important}
 @media(prefers-reduced-motion:reduce){
  header.dw-dashboard-header,.dw-bottom-nav{transition:none!important}
 }
@@ -3222,21 +3225,18 @@ function printPage(title,body){let w=window.open('','_blank');if(!w){say('Allow 
 (()=>{
  const body=document.body;
  let idleTimer=null;
- const hide=()=>{
-  body.classList.add('dd-chrome-hidden');
-  if(idleTimer)clearTimeout(idleTimer);
-  idleTimer=setTimeout(()=>body.classList.remove('dd-chrome-hidden'),950);
- };
  const reveal=()=>{
   body.classList.remove('dd-chrome-hidden');
-  if(idleTimer)clearTimeout(idleTimer);
-  idleTimer=setTimeout(()=>body.classList.remove('dd-chrome-hidden'),950);
+  if(idleTimer){clearTimeout(idleTimer);idleTimer=null;}
  };
- window.addEventListener('scroll',hide,{passive:true});
- window.addEventListener('wheel',hide,{passive:true});
- window.addEventListener('touchmove',hide,{passive:true});
- window.addEventListener('touchstart',hide,{passive:true});
- window.addEventListener('touchend',reveal,{passive:true});
+ const hideUntilIdle=()=>{
+  body.classList.add('dd-chrome-hidden');
+  if(idleTimer)clearTimeout(idleTimer);
+  idleTimer=setTimeout(reveal,1100);
+ };
+ window.addEventListener('scroll',hideUntilIdle,{passive:true});
+ window.addEventListener('wheel',hideUntilIdle,{passive:true});
+ window.addEventListener('touchmove',hideUntilIdle,{passive:true});
  window.addEventListener('pointerdown',reveal,{passive:true});
  window.addEventListener('keydown',reveal);
 })();
