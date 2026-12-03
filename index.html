@@ -2542,6 +2542,10 @@ table th,th{background:#FFF1B5!important;color:#604900!important}
  .dw-bottom-nav button,.dw-bottom-nav button.active .dw-nav-icon{animation:none!important;transition:none!important}
 }
 </style>
+<style id="nb-home-count-up-effects">
+#home .dw-brand-copy strong,#home .ref-big,#home .ref-split strong,#home .ref-quick b,.metrics .metric b{font-variant-numeric:tabular-nums;letter-spacing:-.25px}
+#home .dw-brand-copy strong{display:inline-block;transform-origin:left center}
+</style>
 </head><body>
 <div class="dw-launch-splash" id="dwLaunchSplash" role="status" aria-label="Loading">
  <div class="dw-hero-window"><img class="dw-hero-art" src="https://raw.githubusercontent.com/Naveentech1999/Milk-Attendance-APP/main/assets/milk-delivery-rider.gif.gif?v=74" alt="Milk delivery rider animation"></div>
@@ -3449,22 +3453,46 @@ if ('serviceWorker' in navigator) {
 (function(){
  const ids=['home','register','monthly','customers','settings','daily','downloads'];
  const navs=[...document.querySelectorAll('[data-dw-tab]')];
+ let homeCountersAnimated=false;
+ function animateHomeCounter(el,target,formatter,duration=1350){
+  if(!el)return;
+  const end=Math.max(0,Number(target)||0);
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=formatter(end);return;}
+  const started=performance.now();
+  el.textContent=formatter(0);
+  const tick=now=>{
+   const progress=Math.min(1,(now-started)/duration);
+   const eased=1-Math.pow(1-progress,3);
+   el.textContent=formatter(end*eased);
+   if(progress<1)requestAnimationFrame(tick);else el.textContent=formatter(end);
+  };
+  requestAnimationFrame(tick);
+ }
  function updateHome(){
   if(typeof calcDay!=='function'||typeof monthRows!=='function')return;
   const hour=new Date().getHours();const greeting=hour>=0&&hour<12?'Good morning':hour>=12&&hour<17?'Good afternoon':'Good evening';const greetingIcon=hour>=0&&hour<12?'🌅':hour>=12&&hour<17?'☀️':'🌙';const greetingClass=hour>=0&&hour<12?'morning':hour>=12&&hour<17?'afternoon':'evening';const greetingEl=document.getElementById('homeGreeting');if(greetingEl)greetingEl.innerHTML=greeting+' <span class="home-greeting-icon '+greetingClass+'" aria-hidden="true">'+greetingIcon+'</span>';
   const d=calcDay(),rows=monthRows(),total=rows.reduce((s,x)=>s+x.total,0);
   const marked=d.present+d.absent,unmarked=Math.max(0,db.customers.length-marked);
   const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
+  const firstHomeView=!homeCountersAnimated;
+  const counter=(id,value,formatter)=>{const el=document.getElementById(id);if(firstHomeView)animateHomeCounter(el,value,formatter);else if(el)el.textContent=formatter(value)};
   set('homeMonthLabel',new Date(($('month').value||todayISO())+'-01T00:00:00').toLocaleDateString('en-IN',{month:'short',year:'numeric'}));
-  set('homeBillTotal',money(total));set('homeDelivered',d.present);set('homeUnmarked',unmarked);
-  set('homeCustomers',db.customers.length);set('homeLitres',d.litres.toFixed(2)+' L');
+  counter('homeBillTotal',total,v=>money(v));
+  counter('homeDelivered',d.present,v=>String(Math.round(v)));
+  counter('homeUnmarked',unmarked,v=>String(Math.round(v)));
+  counter('homeCustomers',db.customers.length,v=>String(Math.round(v)));
+  counter('homeLitres',d.litres,v=>v.toFixed(2)+' L');
+  counter('nCustomers',db.customers.length,v=>String(Math.round(v)));
+  counter('nPresent',d.present,v=>String(Math.round(v)));
+  counter('nAbsent',d.absent,v=>String(Math.round(v)));
+  counter('nLitres',d.litres,v=>v.toFixed(2)+' L');
   set('homePendingTitle',unmarked+' deliveries not marked');
   set('homePendingSub',d.present+' delivered · '+d.absent+' absent today');
   const brandTotals=d.brandLitres||{Heritage:0,Vijaya:0,Amul:0,Jersey:0};
   Object.entries(brandTotals).forEach(([brand,qty])=>{
-   const el=document.getElementById('brandQty'+brand);
-   if(el)el.textContent=qty.toFixed(2)+' L';
+   counter('brandQty'+brand,qty,v=>v.toFixed(2)+' L');
   });
+  if(firstHomeView)homeCountersAnimated=true;
  }
  function renderCustomers(){
   const host=document.getElementById('refCustomerList');if(!host)return;
