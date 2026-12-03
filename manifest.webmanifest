@@ -5,13 +5,20 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FFD21A",
-  "theme_color": "#FFD21A",
+  "background_color": "#0877d8",
+  "theme_color": "#0877d8",
   "icons": [
     {
-      "src": "./assets/nb-milk-delivery-icon.jpg",
-      "type": "image/jpeg",
+      "src": "./assets/67579-removebg-preview.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./assets/67579-removebg-preview.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
