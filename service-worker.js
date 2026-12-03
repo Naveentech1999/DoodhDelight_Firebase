@@ -1,4 +1,4 @@
-const CACHE='doodh-delight-firebase-v20';
+const CACHE='doodh-delight-firebase-v21';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./assets/67579-removebg-preview.png','./assets/67579-removebg-preview.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim()});
