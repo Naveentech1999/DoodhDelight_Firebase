@@ -2993,6 +2993,27 @@ html body>header.dw-dashboard-header *{
 }
 </style>
 
+
+<style id="nb-remove-wordmark-headlamp-rays-final">
+/* Specifically disable the yellow headlamp beams layered over the header text */
+html body>header.dw-dashboard-header .dw-dashboard-brand-copy::before,
+html body>header.dw-dashboard-header .bb-brand-lockup .dw-dashboard-brand-copy::before{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  opacity:0!important;
+  animation:none!important;
+  filter:none!important;
+  box-shadow:none!important;
+}
+html body>header.dw-dashboard-header .dw-dashboard-brand-copy strong,
+html body>header.dw-dashboard-header .dw-dashboard-brand-copy span{
+  animation:none!important;
+  text-shadow:none!important;
+  filter:none!important;
+}
+</style>
+
 </head><body>
 <div class="dw-launch-splash" id="dwLaunchSplash" role="status" aria-label="Loading">
  <div class="dw-hero-window"><img class="dw-hero-art" src="https://raw.githubusercontent.com/Naveentech1999/Milk-Attendance-APP/main/assets/milk-delivery-rider.gif.gif?v=74" alt="Milk delivery rider animation"></div>
