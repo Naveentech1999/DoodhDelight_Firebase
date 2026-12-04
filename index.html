@@ -2946,6 +2946,53 @@ header.dw-dashboard-header *{
 }
 </style>
 
+
+<style id="nb-splash-purple-and-no-header-rays">
+/* Keep the dashboard header calm: remove decorative orbit/ray layers and motion */
+html body>header.dw-dashboard-header{
+  background-image:none!important;
+  animation:none!important;
+}
+html body>header.dw-dashboard-header::before,
+html body>header.dw-dashboard-header::after{
+  content:none!important;
+  display:none!important;
+  opacity:0!important;
+  animation:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+html body>header.dw-dashboard-header,
+html body>header.dw-dashboard-header *{
+  animation:none!important;
+  text-shadow:none!important;
+}
+/* Match both splash-screen lines to the purple brand wordmark */
+#dd-splash-tagline,
+#dd-splash-tagline strong,
+#dd-splash-tagline span{
+  color:#950EDB!important;
+  font-family:"Outfit",ui-rounded,system-ui,sans-serif!important;
+  text-shadow:none!important;
+  filter:none!important;
+}
+#dd-splash-tagline{
+  font-size:clamp(25px,7vw,36px)!important;
+  font-weight:800!important;
+  letter-spacing:-1px!important;
+  animation:none!important;
+}
+#dd-splash-tagline span{
+  display:block!important;
+  font-size:clamp(14px,3.8vw,18px)!important;
+  font-weight:700!important;
+  letter-spacing:-.2px!important;
+  margin-top:7px!important;
+  opacity:1!important;
+  animation:none!important;
+}
+</style>
+
 </head><body>
 <div class="dw-launch-splash" id="dwLaunchSplash" role="status" aria-label="Loading">
  <div class="dw-hero-window"><img class="dw-hero-art" src="https://raw.githubusercontent.com/Naveentech1999/Milk-Attendance-APP/main/assets/milk-delivery-rider.gif.gif?v=74" alt="Milk delivery rider animation"></div>
