@@ -5,8 +5,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FFD21A",
-  "theme_color": "#FFD21A",
+  "background_color": "#1769B2",
+  "theme_color": "#1769B2",
   "icons": [
     {
       "src": "./assets/nb-doodh-delight-app-icon.png",
