@@ -2740,6 +2740,52 @@ html,body,main,#app{background:#fff!important;color:#26383A!important}
 :focus-visible{outline-color:#83D1DA!important}
 </style>
 
+
+<style id="dw-final-white-aqua-hard-override">
+/* Remove every remaining blue theme surface; preserve app behaviour and images */
+:root{
+ --nb-navy:#83D1DA!important;--nb-blue:#83D1DA!important;--nb-blue2:#B3E6EC!important;
+ --nb-sky:#EAF8F9!important;--nb-canvas:#FFFFFF!important;--nb-ink:#31565B!important;
+ --bb-blue:#83D1DA!important;--bb-blue-deep:#6BBCC6!important;--bb-blue-pale:#EAF8F9!important;
+ --pro-blue:#83D1DA!important;--pro-soft:#EAF8F9!important;--pro-bg:#FFFFFF!important;
+ --primary:#B3E6EC!important;--primary-dark:#83D1DA!important;--blue:#83D1DA!important;
+}
+html,body,main,#app,#home,#daily,#monthly,#settings,#customers,#register,#downloads,
+.dw-dashboard-header,.dw-app-header,.dw-home-hero,.dw-brand-heading,.dw-directory-group-heading,
+.dw-shilpi-group-heading,.dw-individual-group-heading,.dw-apartment-group-heading,
+.dw-launch-splash,#dwLaunchSplash,.nb-launch-sequence,.nb-launch-phase,
+#monthly .monthly-grand-total,.dw-individual-group-heading,.dw-apartment-group-heading{
+ background:#FFFFFF!important;background-image:none!important;color:#31565B!important;
+}
+header,.dw-dashboard-header,.dw-app-header,.dw-brand-heading,.dw-directory-group-heading,
+.dw-shilpi-group-heading,.dw-individual-group-heading,.dw-apartment-group-heading,
+table th,.dw-launch-splash,#dwLaunchSplash,.nb-launch-sequence,.nb-launch-phase{
+ background:#EAF8F9!important;background-image:none!important;color:#31565B!important;border-color:#DCEBED!important;
+}
+button,.btn,.button,.primary,.btn-primary,.dw-primary-button,[role="button"],input[type="submit"],
+#today,#daily #previewDaily,#register>.actions button.yes,#list>.customer .actions button.yes,
+.dw-customer-body .actions button.yes,.actions button.yes{
+ background:#B3E6EC!important;background-image:none!important;color:#26383A!important;
+ border-color:#B3E6EC!important;box-shadow:0 3px 9px rgba(95,166,174,.14)!important;
+}
+.tabs button.active,.tabs .active,.dw-bottom-nav button.active,.active,[aria-selected="true"],[aria-current="page"]{
+ background:#EAF8F9!important;background-image:none!important;color:#31565B!important;border-color:#B3E6EC!important;
+}
+.card,.metric,.customer,.dw-customer-card,.dw-brand-card,.settings-card,.settings-accordion,
+#daily>.card,#monthly>.card,#settings .settings-card,#settings .settings-accordion{
+ background:#FFFFFF!important;background-image:none!important;border-color:#DCEBED!important;
+}
+.metric b,.big,.title,.dw-section-title,.ref-page-heading h2,#homeGreeting,.dw-brand-copy b,
+.dw-product-total,.dw-brand-total,.dw-individual-group-heading,.dw-apartment-group-heading,
+#monthly .monthly-grand-total{color:#31565B!important}
+.metric small,.muted,.dw-brand-copy span,.ref-page-heading p{color:#718487!important}
+.dw-bottom-nav{background:#FFFFFF!important;background-image:none!important;border-top-color:#DCEBED!important}
+.dw-avatar,.ref-customer-avatar,.dw-customer-summary .dw-avatar{background:#EAF8F9!important;color:#31565B!important}
+:is(input,select,textarea,.field,.qty){background:#FFFFFF!important;border-color:#DCEBED!important;color:#26383A!important}
+:is(input,select,textarea,.field,.qty):focus{border-color:#83D1DA!important;box-shadow:0 0 0 3px #B3E6EC55!important}
+a,.link{color:#477F85!important}
+</style>
+
 </head><body>
 <div class="dw-launch-splash" id="dwLaunchSplash" role="status" aria-label="Loading">
  <div class="dw-hero-window"><img class="dw-hero-art" src="https://raw.githubusercontent.com/Naveentech1999/Milk-Attendance-APP/main/assets/milk-delivery-rider.gif.gif?v=74" alt="Milk delivery rider animation"></div>
