@@ -3346,11 +3346,23 @@ html body nav.dw-bottom-nav > button[data-dw-tab].active:not(#clearDate):focus {
 
 <style id="nb-footer-label-black">/* Footer labels only. Keep icons and button styling unchanged. */html body nav.dw-bottom-nav > button[data-dw-tab] > span:not(.dw-nav-icon){color:#000000!important}</style>
 <style id="nb-requested-button-and-admin-heading-colors">
-html body button#allPresent, html body button#printOne {
- background:#F9105E!important;background-color:#F9105E!important;background-image:none!important;color:#fff!important;border-color:#F9105E!important;
+/* Explicitly force the two requested action buttons to pink. */
+html body section#register .actions > button#allPresent,
+html body section#monthly button#printOne {
+  background:#F9105E!important;
+  background-color:#F9105E!important;
+  background-image:none!important;
+  color:#FFFFFF!important;
+  border-color:#F9105E!important;
+  box-shadow:none!important;
 }
-html body button#allPresent:hover, html body button#printOne:hover {
- background:#DF0D52!important;background-color:#DF0D52!important;color:#fff!important;border-color:#DF0D52!important;
+html body section#register .actions > button#allPresent:hover,
+html body section#monthly button#printOne:hover {
+  background:#DF0D52!important;
+  background-color:#DF0D52!important;
+  background-image:none!important;
+  color:#FFFFFF!important;
+  border-color:#DF0D52!important;
 }
 html body #settings #addCustomerAccordion > summary > span:not(.settings-accordion-icon),
 html body #settings #existingCustomersSection > summary > span:not(.settings-accordion-icon),
