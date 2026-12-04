@@ -3111,6 +3111,49 @@ html body>header.dw-dashboard-header .dw-dashboard-brand-copy span::after{
 }
 </style>
 
+
+<style id="nb-unified-pink-buttons">
+:root{
+ --nb-button-pink:#F9105E;
+ --nb-button-pink-hover:#DF0D52;
+}
+html body button,
+html body button.primary,
+html body .primary,
+html body .btn,
+html body .tabs button,
+html body .actions button,
+html body input[type="button"],
+html body input[type="submit"],
+html body input[type="reset"]{
+ background:var(--nb-button-pink)!important;
+ background-image:none!important;
+ color:#FFFFFF!important;
+ border:1px solid var(--nb-button-pink)!important;
+ font-weight:700!important;
+ box-shadow:none!important;
+}
+html body button:hover,
+html body button.primary:hover,
+html body .primary:hover,
+html body .btn:hover,
+html body .tabs button:hover,
+html body .actions button:hover,
+html body input[type="button"]:hover,
+html body input[type="submit"]:hover,
+html body input[type="reset"]:hover{
+ background:var(--nb-button-pink-hover)!important;
+ color:#FFFFFF!important;
+ border-color:var(--nb-button-pink-hover)!important;
+}
+html body button:disabled,
+html body input[type="button"]:disabled,
+html body input[type="submit"]:disabled{
+ opacity:.55!important;
+ color:#FFFFFF!important;
+}
+</style>
+
 </head><body>
 <div class="dw-launch-splash" id="dwLaunchSplash" role="status" aria-label="Loading">
  <div class="dw-hero-window"><img class="dw-hero-art" src="https://raw.githubusercontent.com/Naveentech1999/Milk-Attendance-APP/main/assets/milk-delivery-rider.gif.gif?v=74" alt="Milk delivery rider animation"></div>
