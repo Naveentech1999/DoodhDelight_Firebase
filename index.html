@@ -3087,6 +3087,30 @@ html body>header.dw-dashboard-header .dw-dashboard-brand-copy span::after{
 }
 </style>
 
+
+<style id="nb-lightning-before-tagline-final">
+/* Lightning icon sits immediately BEFORE the tagline in both header and splash */
+html body>header.dw-dashboard-header .dw-dashboard-brand-copy span::before,
+#dd-splash-tagline span::before{
+  content:"⚡"!important;
+  display:inline-block!important;
+  color:#171717!important;
+  font-family:Arial,sans-serif!important;
+  font-size:1em!important;
+  font-weight:900!important;
+  line-height:1!important;
+  margin-right:5px!important;
+  vertical-align:-1px!important;
+  filter:grayscale(1) brightness(0)!important;
+  text-shadow:none!important;
+}
+/* Remove the previously misplaced lightning icon after the tagline */
+html body>header.dw-dashboard-header .dw-dashboard-brand-copy span::after{
+  content:none!important;
+  display:none!important;
+}
+</style>
+
 </head><body>
 <div class="dw-launch-splash" id="dwLaunchSplash" role="status" aria-label="Loading">
  <div class="dw-hero-window"><img class="dw-hero-art" src="https://raw.githubusercontent.com/Naveentech1999/Milk-Attendance-APP/main/assets/milk-delivery-rider.gif.gif?v=74" alt="Milk delivery rider animation"></div>
