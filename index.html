@@ -3260,6 +3260,30 @@ html body nav.dw-bottom-nav > button[data-dw-tab].active:focus{
 }
 </style>
 
+
+<style id="nb-footer-nav-cache-proof-fix">
+/* Footer tabs are excluded from the global pink button theme. */
+html body nav.dw-bottom-nav button[data-dw-tab],
+html body nav.dw-bottom-nav button[data-dw-tab]:hover,
+html body nav.dw-bottom-nav button[data-dw-tab]:focus,
+html body nav.dw-bottom-nav button[data-dw-tab]:active {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #78847b !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body nav.dw-bottom-nav button[data-dw-tab].active,
+html body nav.dw-bottom-nav button[data-dw-tab].active:hover,
+html body nav.dw-bottom-nav button[data-dw-tab].active:focus {
+  background: #EAF4FF !important;
+  background-color: #EAF4FF !important;
+  color: #1769B2 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+</style>
 </head><body>
 <div class="dw-launch-splash" id="dwLaunchSplash" role="status" aria-label="Loading">
  <div class="dw-hero-window"><img class="dw-hero-art" src="https://raw.githubusercontent.com/Naveentech1999/Milk-Attendance-APP/main/assets/milk-delivery-rider.gif.gif?v=74" alt="Milk delivery rider animation"></div>
