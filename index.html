@@ -2694,6 +2694,52 @@ button.primary:hover,.primary:hover,.dw-primary-button:hover,.yes:hover,#today:h
 @media(prefers-reduced-motion:reduce){button,.primary{animation:none!important;transition:none!important}}
 </style>
 
+
+<style id="dw-final-white-aqua-theme">
+/* Final site-wide palette: white + soft aqua, including later page-specific styles */
+:root{
+ --pro-ink:#31565B!important;--pro-muted:#718487!important;--pro-line:#DCEBED!important;
+ --pro-blue:#83D1DA!important;--pro-soft:#EAF8F9!important;--pro-bg:#FFFFFF!important;
+ --primary:#B3E6EC!important;--primary-dark:#83D1DA!important;--blue:#83D1DA!important;
+ --blue-50:#F4FBFC!important;--blue-100:#EAF8F9!important;--blue-200:#D7F0F2!important;
+ --blue-500:#83D1DA!important;--blue-600:#B3E6EC!important;--blue-700:#6BBCC6!important;
+}
+html,body,main,#app{background:#fff!important;color:#26383A!important}
+#daily,#monthly,#settings,#home,#customers{color:#31565B!important}
+:is(button,.btn,.button,.primary,.btn-primary,.dw-primary-button,[role="button"],input[type="submit"]){
+ border-color:#B3E6EC!important;
+}
+:is(button.primary,.primary,.btn-primary,.dw-primary-button,[data-primary="true"],input[type="submit"],
+#daily #previewDaily,#daily button.primary,#monthly button.primary,#settings button.primary,
+#register>.actions button.yes,#list>.customer .actions button.yes,.dw-customer-body .actions button.yes){
+ background:#B3E6EC!important;color:#26383A!important;border-color:#B3E6EC!important;
+ box-shadow:0 3px 9px rgba(95,166,174,.14)!important;
+}
+:is(.tabs .active,.active,[aria-selected="true"],[aria-current="page"],.dw-bottom-nav button.active){
+ background-color:#EAF8F9!important;color:#31565B!important;border-color:#B3E6EC!important;
+}
+:is(header,.dw-dashboard-header,.dw-app-header,.dw-home-hero,.dw-brand-heading,
+.dw-directory-group-heading,.dw-shilpi-group-heading,.dw-individual-group-heading,
+.dw-apartment-group-heading,table th){
+ background-color:#EAF8F9!important;color:#31565B!important;border-color:#DCEBED!important;
+}
+:is(.card,.metric,.customer,.dw-customer-card,.dw-brand-card,.settings-card,.settings-accordion,
+#daily>.card,#monthly>.card,#settings .settings-card,#settings .settings-accordion){
+ background:#fff!important;border-color:#DCEBED!important;
+}
+:is(.metric b,.big,.title,.dw-section-title,.ref-page-heading h2,#homeGreeting,
+.dw-brand-copy b,.dw-product-total,.dw-brand-total){color:#31565B!important}
+:is(.metric small,.muted,.dw-brand-copy span,.ref-page-heading p){color:#718487!important}
+:is(a,.link){color:#477F85!important}
+:is(input,select,textarea,.field,.qty){border-color:#DCEBED!important}
+:is(input,select,textarea,.field,.qty):focus{border-color:#83D1DA!important;box-shadow:0 0 0 3px #B3E6EC55!important}
+.dw-bottom-nav{background:#fff!important;border-top-color:#DCEBED!important}
+.dw-avatar,.ref-customer-avatar,.dw-customer-summary .dw-avatar{background:#EAF8F9!important;color:#31565B!important}
+#daily .dw-brand-total{color:#477F85!important}
+#daily .dw-brand-heading{background:#EAF8F9!important;color:#31565B!important;border-color:#DCEBED!important}
+:focus-visible{outline-color:#83D1DA!important}
+</style>
+
 </head><body>
 <div class="dw-launch-splash" id="dwLaunchSplash" role="status" aria-label="Loading">
  <div class="dw-hero-window"><img class="dw-hero-art" src="https://raw.githubusercontent.com/Naveentech1999/Milk-Attendance-APP/main/assets/milk-delivery-rider.gif.gif?v=74" alt="Milk delivery rider animation"></div>
