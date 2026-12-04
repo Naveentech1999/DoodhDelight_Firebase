@@ -3170,6 +3170,47 @@ html body button#clearDate:hover{
 }
 </style>
 
+
+<style id="nb-final-button-color-rule">
+/* Final global rule: every button is pink except the single Clear this date button */
+html body button:not(#clearDate),
+html body input[type="button"],
+html body input[type="submit"],
+html body input[type="reset"],
+html body [role="button"]:not(#clearDate),
+html body .btn:not(#clearDate){
+  background:#F9105E!important;
+  background-color:#F9105E!important;
+  background-image:none!important;
+  color:#FFFFFF!important;
+  border-color:#F9105E!important;
+}
+html body button:not(#clearDate):hover,
+html body input[type="button"]:hover,
+html body input[type="submit"]:hover,
+html body input[type="reset"]:hover,
+html body [role="button"]:not(#clearDate):hover,
+html body .btn:not(#clearDate):hover{
+  background:#DF0D52!important;
+  background-color:#DF0D52!important;
+  color:#FFFFFF!important;
+  border-color:#DF0D52!important;
+}
+html body button#clearDate{
+  background:#B3E6EC!important;
+  background-color:#B3E6EC!important;
+  background-image:none!important;
+  color:#31565B!important;
+  border-color:#91D3DC!important;
+}
+html body button#clearDate:hover{
+  background:#9DDBE3!important;
+  background-color:#9DDBE3!important;
+  color:#26383A!important;
+  border-color:#7CC8D2!important;
+}
+</style>
+
 </head><body>
 <div class="dw-launch-splash" id="dwLaunchSplash" role="status" aria-label="Loading">
  <div class="dw-hero-window"><img class="dw-hero-art" src="https://raw.githubusercontent.com/Naveentech1999/Milk-Attendance-APP/main/assets/milk-delivery-rider.gif.gif?v=74" alt="Milk delivery rider animation"></div>
