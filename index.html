@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1769B2"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" type="image/png" href="./assets/nb-doodh-delight-app-icon.png"><link rel="apple-touch-icon" href="./assets/nb-doodh-delight-app-icon.png"><title>Doodh Delight</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#B3E6EC"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" type="image/png" href="./assets/nb-doodh-delight-app-icon.png"><link rel="apple-touch-icon" href="./assets/nb-doodh-delight-app-icon.png"><title>Doodh Delight</title>
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:#17231c;font:15px system-ui,Arial}header{background:#1769B2;color:white;padding:18px}header h1{margin:0;font-size:21px}main{max-width:950px;margin:auto;padding:12px}.bar,.tabs,.actions,.tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.bar{margin:10px 0}.tabs{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0}.tabs button,button{border:1px solid #dce5df;border-radius:9px;background:white;padding:9px 11px;font-weight:650;cursor:pointer}.tabs button{font-size:12px;padding:10px 3px}.tabs .active,.primary{background:#1769B2;color:white;border-color:#1769B2}.field{border:1px solid #dce5df;border-radius:8px;padding:9px;background:white;font:inherit;min-width:0}.card,.customer,.metric{background:white;border:1px solid #dce5df;border-radius:12px;padding:12px;margin:9px 0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.metric{margin:0;background:#EAF4FF}.metric small{color:#637168}.metric b{display:block;font-size:20px;margin-top:3px}.muted{color:#637168;font-size:12px}.hidden{display:none!important}.customer h3{font-size:15px;margin:0}.customer{padding:14px;margin:11px 0;box-shadow:0 1px 3px #1020180b}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.actions button{font-size:14px;padding:11px 8px;border-radius:10px}.actions button.yes{background:#1769B2;color:#fff;border-color:#1769B2}.actions button.no{background:#fff0ee;color:#a33225;border-color:#e8b8b2}.milk-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:stretch;padding:12px 0}.milk-row>div:first-child{grid-column:1/-1;font-weight:700;font-size:14px}.milk-row label{display:block;background:#f6f8f6;border:1px solid #e2e9e4;border-radius:9px;padding:8px;color:#46564c;font-size:11px;font-weight:650}.milk-row .qty{display:block;width:100%;margin-top:5px;padding:9px;font-size:16px;font-weight:700}.milk-row .row-total{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;background:#EAF4FF;color:#175b3b;padding:10px 12px;font-size:13px;font-weight:750}.milk-row .row-total,.milk-row .row-total span{color:#1769B2!important}.milk-row .row-total{background:#EAF4FF!important;border:1px solid #D6E9FC}.customer-total{margin-top:10px;padding-top:9px;border-top:1px solid #edf1ee;font-size:13px}.status{white-space:nowrap}.loc{font-size:12px;color:#637168;margin-top:3px}.actions{margin:9px 0}.actions button{font-size:12px;padding:7px 10px}.yes{background:#1769B2;color:white}.no{background:#a33a2b;color:white}.status{font-size:10px;border-radius:20px;padding:4px 8px;background:#eef1ef}.status.present{background:#EAF4FF;color:#1769B2}.status.absent{background:#fbe8e6;color:#a33225}.product{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;align-items:end;border-top:1px solid #edf1ee;padding:8px 0}.product small{display:block;color:#637168;font-size:11px}.qty{width:65px;padding:7px 3px;border:1px solid #dce5df;border-radius:7px;text-align:center}.pill{font-size:11px;background:#f0f4f1;padding:6px;border-radius:7px;color:#637168}table{border-collapse:collapse;width:100%;font-size:12px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid #dce5df}th{color:#637168}.right{text-align:right}.hidden{display:none!important}.hint{padding:10px;border-radius:9px;background:#fff8e8;border:1px solid #f0dfb7;color:#66522a;font-size:12px;margin:9px 0}.title{font-weight:750;margin:4px 0 8px}.totgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.big{font-size:20px;font-weight:750}.footer{font-size:11px;color:#637168;margin:15px 2px}@media(max-width:600px){.metrics{grid-template-columns:repeat(2,1fr)}main{padding:9px}.product{grid-template-columns:1fr auto auto auto}.qty{width:55px}.customer{padding:10px}}
@@ -1333,6 +1333,66 @@ header h1:before{background:rgba(255,255,255,.12)!important}
 
 /* Animated two-page monthly receipt/payment preview */
 .dw-two-page-preview{width:min(100%,560px)!important;overflow:hidden!important}.dw-page-viewport{overflow:hidden;border-radius:15px}.dw-page-stage{display:flex;width:200%;transition:transform .48s cubic-bezier(.2,.8,.2,1);touch-action:pan-y}.dw-preview-page{width:50%;flex:0 0 50%;padding:0 2px;opacity:.72;transform:scale(.985);transition:opacity .35s,transform .35s}.dw-preview-page.current{opacity:1;transform:scale(1)}.dw-page-label{text-align:center;font-size:10px;font-weight:850;letter-spacing:.7px;color:#1769B2;margin:2px 0 9px}.dw-page-one .receipt-preview-image img{max-height:58vh}.dw-page-two{min-height:420px;display:flex;flex-direction:column;justify-content:center}.dw-phonepe-card{margin:0 auto;width:min(100%,360px);background:#fff;border:1px solid #e6e7ef;border-radius:22px;padding:24px 18px;text-align:center;box-shadow:0 8px 24px #142a1d10}.dw-phonepe-brand{display:flex;align-items:center;justify-content:center;gap:9px;color:#5f259f;font-size:19px;margin-bottom:17px}.dw-phonepe-logo{display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:#5f259f;color:white;font-weight:900}.dw-qr-placeholder{width:220px;height:220px;max-width:100%;margin:0 auto 16px;border:2px dashed #c7b6db;border-radius:16px;background:#faf7ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#5f259f}.dw-qr-symbol{font-size:50px;font-weight:900;letter-spacing:4px;opacity:.5}.dw-qr-placeholder b{font-size:11px;letter-spacing:1px}.dw-qr-placeholder small{font-size:10px;color:#81718f;padding:0 12px}.dw-pay-number{font-size:12px;color:#6c6374}.dw-pay-number strong{display:block;color:#27202d;font-size:20px;margin-top:4px;letter-spacing:.4px}.dw-pay-name{margin-top:9px;color:#32263d;font-weight:800;font-size:13px}.dw-phonepe-card p{font-size:11px;color:#777080;margin:13px 0 0}.dw-page-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.dw-page-controls button{font-size:12px;padding:8px 10px;min-height:35px}.dw-page-dots{display:flex;gap:8px}.dw-page-dots .dw-dot{width:10px;height:10px;min-height:10px;padding:0;border-radius:50%;border:0;background:#cbd8e2}.dw-page-dots .dw-dot.active{background:#1769B2}.dw-preview-note{font-size:10px!important;line-height:1.5}
+
+/* Doodh Delight — white + soft aqua palette */
+:root{
+ --green:#B3E6EC!important;--deep:#31565B!important;--mint:#EAF8F9!important;
+ --ink:#26383A!important;--muted:#718487!important;--line:#DCEBED!important;
+ --paper:#FFFFFF!important;--orange:#B3E6EC!important;
+ --primary:#B3E6EC;--primary-dark:#83D1DA;--sky:#EAF8F9;
+ --market-navy:#31565B;--market-blue:#83D1DA;--market-sky:#EAF8F9;
+ --market-line:#DCEBED;--market-ink:#26383A;--market-muted:#718487;
+}
+html,body,main{background:#fff!important;color:#26383A!important}
+header,.dw-dashboard-header,.dw-home-hero,.dw-app-header{
+ background:linear-gradient(120deg,#B3E6EC 0%,#DDF5F7 100%)!important;
+ color:#26383A!important;box-shadow:0 3px 14px rgba(65,130,137,.12)!important;
+}
+header h1,header div,.dw-dashboard-header h1,.dw-dashboard-header h2,
+.dw-dashboard-header p,.dw-dashboard-brand-copy strong,.dw-dashboard-brand-copy span{
+ color:#26383A!important;text-shadow:none!important;
+}
+header h1:before{background:#FFFFFFB8!important}
+.dw-dashboard-header:before,.dw-dashboard-header:after{border-color:#ffffff70!important;box-shadow:0 0 0 18px #ffffff20,0 0 0 38px #ffffff14!important}
+button.primary,.primary,.tabs .active,.dw-primary-button,[data-primary="true"],
+.dw-bottom-nav button.active,#register>.actions button.yes,
+#list>.customer .actions button.yes,.dw-customer-body .actions button.yes{
+ background:#B3E6EC!important;border-color:#B3E6EC!important;color:#26383A!important;
+ box-shadow:0 3px 9px rgba(95,166,174,.16)!important;
+}
+button{border-color:#DCEBED!important;color:#34494B!important;background:#fff}
+button:hover{border-color:#B3E6EC!important}
+.field,.qty{border-color:#DCEBED!important;color:#26383A!important;background:#fff!important}
+.field:focus,.qty:focus{border-color:#83D1DA!important;box-shadow:0 0 0 3px #B3E6EC55!important}
+.metric,.card,.customer,.dw-customer-card,.dw-customer-directory-group,
+#list>.customer,.dw-brand-card,.dw-customer-directory-item{
+ background:#fff!important;border-color:#DCEBED!important;
+}
+.metric:after{background:#EAF8F9!important}
+.metric b,.big,.title,.dw-section-title,.ref-page-heading h2,#homeGreeting,
+#list>.customer h3,.dw-brand-copy b{color:#31565B!important}
+.metric small,.muted,.dw-brand-copy span,.ref-page-heading p{color:#718487!important}
+.dw-bottom-nav{background:#fff!important;border-top-color:#DCEBED!important}
+.dw-bottom-nav button.active{background:#EAF8F9!important;color:#31565B!important}
+.dw-avatar,.ref-customer-avatar,.dw-customer-summary .dw-avatar{
+ background:#EAF8F9!important;color:#31565B!important;
+}
+.dw-shilpi-group-heading,.dw-individual-group-heading,.dw-apartment-group-heading{
+ background:#EAF8F9!important;color:#31565B!important;border-color:#DCEBED!important;
+}
+.dw-shilpi-group-heading span,.dw-individual-group-heading span,.dw-apartment-group-heading span{color:#718487!important}
+#list>.customer .milk-row label{background:#F8FCFC!important;border-color:#DCEBED!important}
+#list>.customer .milk-row .row-total,.dw-customer-body .milk-row .row-total{
+ background:#EAF8F9!important;border:1px solid #DCEBED!important;color:#31565B!important;
+}
+#list>.customer .milk-row .row-total span{color:#31565B!important}
+.dw-customer-card[open]{border-color:#B3E6EC!important;box-shadow:0 6px 18px #B3E6EC35!important}
+.status.present,.dw-cust-status.present{background:#EAF8F9!important;color:#31565B!important}
+table th{background:#F4FAFA!important;color:#60777A!important}
+table td,table th{border-bottom-color:#E3EFF0!important}
+a{color:#477F85!important}
+:focus-visible{outline:3px solid #83D1DA!important;outline-offset:2px}
+
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="preload" as="image" href="https://raw.githubusercontent.com/Naveentech1999/Milk-Attendance-APP/main/assets/milk-delivery-rider.gif.gif?v=74" fetchpriority="high">
 
 
