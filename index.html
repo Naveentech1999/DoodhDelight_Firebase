@@ -3317,6 +3317,33 @@ html body nav.dw-bottom-nav button[data-dw-tab].active:focus {
   outline: none !important;
 }
 </style>
+
+<style id="nb-footer-override-specificity-fix">
+/* Higher specificity than the global pink button rule: footer tabs only. */
+html body nav.dw-bottom-nav > button[data-dw-tab]:not(#clearDate),
+html body nav.dw-bottom-nav > button[data-dw-tab]:not(#clearDate):hover,
+html body nav.dw-bottom-nav > button[data-dw-tab]:not(#clearDate):focus,
+html body nav.dw-bottom-nav > button[data-dw-tab]:not(#clearDate):active {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #8BCBFF !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+html body nav.dw-bottom-nav > button[data-dw-tab].active:not(#clearDate),
+html body nav.dw-bottom-nav > button[data-dw-tab].active:not(#clearDate):hover,
+html body nav.dw-bottom-nav > button[data-dw-tab].active:not(#clearDate):focus {
+  background: #EAF4FF !important;
+  background-color: #EAF4FF !important;
+  background-image: none !important;
+  color: #1769B2 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+</style>
+
 </head><body>
 <div class="dw-launch-splash" id="dwLaunchSplash" role="status" aria-label="Loading">
  <div class="dw-hero-window"><img class="dw-hero-art" src="https://raw.githubusercontent.com/Naveentech1999/Milk-Attendance-APP/main/assets/milk-delivery-rider.gif.gif?v=74" alt="Milk delivery rider animation"></div>
