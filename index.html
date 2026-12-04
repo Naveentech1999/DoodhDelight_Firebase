@@ -2808,6 +2808,98 @@ header.dw-dashboard-header p,header.dw-dashboard-header div{
 }
 </style>
 
+
+<style id="nb-professional-aqua-ui">
+:root{
+ --nb-primary:#278C98;--nb-primary-hover:#207985;--nb-aqua:#B3E6EC;
+ --nb-pale:#EAF8F9;--nb-ink:#26383A;--nb-muted:#687D80;
+ --nb-line:#DCEAEC;--nb-canvas:#F5FAFA;--nb-white:#FFFFFF;
+ --nb-success:#21845B;--nb-danger:#C65353;--nb-shadow:0 8px 24px rgba(38,86,91,.07);
+}
+html{background:var(--nb-canvas);scroll-behavior:smooth}
+body{background:var(--nb-canvas)!important;color:var(--nb-ink)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;letter-spacing:.005em}
+header.dw-dashboard-header,.dw-dashboard-header{
+ background:var(--nb-aqua)!important;background-image:none!important;color:var(--nb-ink)!important;
+ border-bottom:1px solid #9DD9E0!important;box-shadow:0 4px 18px rgba(49,86,91,.08)!important;
+}
+.dw-dashboard-header:before,.dw-dashboard-header:after{background:transparent!important;opacity:0!important}
+.dw-dashboard-brand-copy strong,.dw-dashboard-brand-copy span{color:var(--nb-ink)!important}
+main{max-width:1180px!important;padding:22px clamp(14px,3vw,30px) 38px!important}
+.ref-page-heading{margin:8px 0 18px}
+.ref-page-heading h2,.title,.ref-section-title{color:var(--nb-ink)!important;letter-spacing:-.025em}
+.ref-page-heading h2{font-size:clamp(23px,3vw,30px)!important;font-weight:800!important}
+.ref-page-heading p,.muted,.loc{color:var(--nb-muted)!important}
+.card,.customer,.metric,.ref-card,.dw-customer-directory-group,.dw-customer-directory-item{
+ background:var(--nb-white)!important;border:1px solid var(--nb-line)!important;border-radius:17px!important;
+ box-shadow:var(--nb-shadow)!important;
+}
+.card,.customer{padding:17px!important}
+.metric{background:var(--nb-white)!important;border-color:var(--nb-line)!important;padding:16px!important}
+.metric small{color:var(--nb-muted)!important;font-weight:600}
+.metric b{color:var(--nb-ink)!important;font-size:clamp(21px,2.3vw,27px)!important;font-weight:800}
+button,.field,input,select,textarea{font:inherit}
+button{
+ border:1px solid var(--nb-line)!important;border-radius:11px!important;background:#fff!important;
+ color:var(--nb-ink)!important;font-weight:650!important;min-height:40px;
+ transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+button:hover{border-color:#9BCFD5!important;box-shadow:0 4px 12px rgba(39,140,152,.11)}
+button:focus-visible,.field:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline:3px solid rgba(39,140,152,.22)!important;outline-offset:2px
+}
+button.primary,.primary,.tabs .active,.actions button.yes,.yes,
+button[data-primary="true"]{
+ background:var(--nb-primary)!important;border-color:var(--nb-primary)!important;color:#fff!important
+}
+button.primary:hover,.primary:hover,.tabs .active:hover,.actions button.yes:hover,.yes:hover{
+ background:var(--nb-primary-hover)!important;border-color:var(--nb-primary-hover)!important
+}
+button.no,.actions button.no,.status.absent{background:#FFF1F0!important;color:var(--nb-danger)!important;border-color:#F2D4D1!important}
+.field,input,select,textarea,.qty{
+ background:#fff!important;color:var(--nb-ink)!important;border:1px solid var(--nb-line)!important;border-radius:10px!important
+}
+.field::placeholder,input::placeholder,textarea::placeholder{color:#91A3A5!important}
+.status.present{background:#E8F5EF!important;color:var(--nb-success)!important}
+.pill{background:var(--nb-pale)!important;color:var(--nb-muted)!important}
+.milk-row label{background:#F7FBFB!important;border-color:var(--nb-line)!important;color:var(--nb-muted)!important;border-radius:11px!important}
+.milk-row .row-total{background:var(--nb-pale)!important;border:1px solid var(--nb-line)!important;color:var(--nb-ink)!important;border-radius:11px!important}
+.milk-row .row-total,.milk-row .row-total span{color:var(--nb-ink)!important}
+.product{border-color:var(--nb-line)!important}
+.customer-total{border-color:var(--nb-line)!important}
+table{border-collapse:separate!important;border-spacing:0!important}
+th{background:#F4FAFA!important;color:var(--nb-muted)!important;font-weight:700!important}
+td,th{border-bottom:1px solid var(--nb-line)!important;padding:10px 9px!important}
+tr:last-child td{border-bottom:0!important}
+.hint{background:#FFF9E9!important;border-color:#F0E2BC!important;color:#705D2E!important}
+.footer{color:var(--nb-muted)!important}
+.dw-customer-directory-group{overflow:hidden;margin:12px 0!important}
+.dw-directory-group-heading{background:#F5FBFB!important}
+.dw-customer-directory-item{box-shadow:none!important;margin:8px!important}
+.dw-directory-product{border-color:var(--nb-line)!important}
+.dw-brand-cards>*{border-radius:16px!important}
+.dw-heritage-feature{border-radius:18px!important;overflow:hidden}
+#home .ref-section-title{font-weight:800!important;font-size:17px!important}
+#home .dw-brand-cards{gap:12px!important}
+.bar{gap:10px!important}
+.actions{gap:10px!important}
+@media(min-width:900px){
+ main{padding-top:28px!important}
+ .metrics{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+ .metric{min-height:104px}
+ .card,.customer{margin:14px 0!important}
+}
+@media(max-width:640px){
+ main{padding:14px 12px 30px!important}
+ .metric{padding:12px!important;border-radius:14px!important}
+ .metric b{font-size:21px!important}
+ .card,.customer{padding:13px!important;border-radius:15px!important}
+ button{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+
 </head><body>
 <div class="dw-launch-splash" id="dwLaunchSplash" role="status" aria-label="Loading">
  <div class="dw-hero-window"><img class="dw-hero-art" src="https://raw.githubusercontent.com/Naveentech1999/Milk-Attendance-APP/main/assets/milk-delivery-rider.gif.gif?v=74" alt="Milk delivery rider animation"></div>
