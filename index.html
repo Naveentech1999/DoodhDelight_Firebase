@@ -3284,6 +3284,39 @@ html body nav.dw-bottom-nav button[data-dw-tab].active:focus {
   box-shadow: none !important;
 }
 </style>
+
+<style id="nb-requested-text-and-footer-style">
+/* White text on the two home shortcuts only. */
+html body button.ref-wide-link[data-go-tab="register"] span:not(.ref-link-icon):not(.ref-arrow),
+html body button.ref-wide-link[data-go-tab="daily"] span:not(.ref-link-icon):not(.ref-arrow),
+html body button.ref-wide-link[data-go-tab="register"] span:not(.ref-link-icon):not(.ref-arrow) *,
+html body button.ref-wide-link[data-go-tab="daily"] span:not(.ref-link-icon):not(.ref-arrow) * {
+  color: #FFFFFF !important;
+}
+/* Footer tabs stay transparent; only the selected tab gets a light-blue highlight. */
+html body nav.dw-bottom-nav button[data-dw-tab],
+html body nav.dw-bottom-nav button[data-dw-tab]:hover,
+html body nav.dw-bottom-nav button[data-dw-tab]:focus,
+html body nav.dw-bottom-nav button[data-dw-tab]:active {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #1769B2 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+html body nav.dw-bottom-nav button[data-dw-tab].active,
+html body nav.dw-bottom-nav button[data-dw-tab].active:hover,
+html body nav.dw-bottom-nav button[data-dw-tab].active:focus {
+  background: #EAF4FF !important;
+  background-color: #EAF4FF !important;
+  color: #1769B2 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+</style>
 </head><body>
 <div class="dw-launch-splash" id="dwLaunchSplash" role="status" aria-label="Loading">
  <div class="dw-hero-window"><img class="dw-hero-art" src="https://raw.githubusercontent.com/Naveentech1999/Milk-Attendance-APP/main/assets/milk-delivery-rider.gif.gif?v=74" alt="Milk delivery rider animation"></div>
