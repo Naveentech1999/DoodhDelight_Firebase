@@ -3956,59 +3956,42 @@ function billImageStyles(){return `<style>
 .milk-bill .bill-note,.milk-bill .bill-foot{font-size:12px;color:#526879;padding:10px 14px;margin:0}.milk-bill .bill-foot{background:#eaf4fa;line-height:1.6}
 </style>`}
 
+function advanceBillData(c,m){
+ const [year,month]=m.split('-').map(Number),daysInMonth=new Date(year,month,0).getDate();
+ const prevDate=new Date(year,month-2,1),prevMonth=prevDate.getFullYear()+'-'+String(prevDate.getMonth()+1).padStart(2,'0');
+ let previousAbsent=0,previousExtra={};
+ const prevDays=new Date(prevDate.getFullYear(),prevDate.getMonth()+1,0).getDate();
+ for(let day=1;day<=prevDays;day++){
+  const date=prevMonth+'-'+String(day).padStart(2,'0'),entry=db.days[date]?.[c.id];
+  if(entry?.status==='absent')previousAbsent++;
+  if(entry?.status==='present')(c.items||[]).forEach(it=>{const extra=Math.max(0,Number(entry.items?.[it.id]?.extra)||0);if(extra>0){const k=key(it);previousExtra[k]=(previousExtra[k]||0)+extra*2;}});
+ }
+ const billableDays=Math.max(0,daysInMonth-previousAbsent);
+ const rows=(c.items||[]).map(it=>{const k=key(it),dailyPackets=Math.max(0,Number(it.qty)||0)*2,rate=price(it,m+'-01'),standardQty=dailyPackets*billableDays,extraQty=previousExtra[k]||0;return{label:displayProductName(it),dailyPackets,rate,standardQty,extraQty,amount:(standardQty+extraQty)*rate};}).filter(x=>x.dailyPackets||x.extraQty);
+ const dailyPackets=rows.reduce((n,x)=>n+x.dailyPackets,0),milkAmount=rows.reduce((n,x)=>n+x.amount,0),delivery=dailyPackets*30;
+ const absentCredit=rows.reduce((n,x)=>n+x.dailyPackets*previousAbsent*x.rate,0),extraAmount=rows.reduce((n,x)=>n+x.extraQty*x.rate,0);
+ return{rows,daysInMonth,previousAbsent,billableDays,dailyPackets,milkAmount,delivery,extraAmount,absentCredit,total:milkAmount+delivery,prevMonth};
+}
 async function downloadSelectedCustomerReceipt(x,m){
  try{await ensureHtml2Canvas()}catch(e){say('Receipt image library unavailable. Check your connection and try again.');return}
  if(!window.html2canvas){say('Receipt image library unavailable. Check connection and reload.');return}
- const host=document.createElement('div');host.style.cssText='position:fixed;left:-12000px;top:0;width:560px;background:#fff';
- const receipt=document.createElement('div');receipt.className='dw-simple-receipt';
- const items=Object.entries(x.products).filter(([,p])=>p.qty>0).map(([k,p])=>{const [brand,type]=k.split('|'),label=displayProductName({brand,type}),dailyQty=x.present>0?(Number(p.regular)||0)/(2*x.present):0;return '<div class="receipt-product"><span>'+esc(label)+(dailyQty?' — '+dailyQty.toFixed(dailyQty%1?1:0)+' L/day':'')+'</span></div>'}).join('')||'<div class="receipt-product">No milk recorded</div>'
- receipt.innerHTML='<div class="receipt-top"><div class="receipt-sub" style="font-size:13px;font-weight:800;letter-spacing:1.5px;color:#1769B2">MONTHLY MILK BILL RECEIPT</div></div><div class="receipt-period">'+esc(billMonthLabel(m))+'</div><div class="receipt-customer"><small>BILL TO</small><strong>'+esc(x.c.name)+'</strong><span>'+esc(x.c.location||'')+'</span></div><h3>MILK TYPES TAKEN</h3>'+items+'<hr><div class="receipt-row"><span>Milk taken days</span><b>'+x.present+' days</b></div><div class="receipt-row"><span>Total milk</span><b>'+x.litres.toFixed(2)+' L</b></div><div class="receipt-row"><span>Milk amount</span><b>'+money(x.amount)+'</b></div><div class="receipt-row"><span>Delivery charge</span><b>'+money(x.delivery)+'</b></div><div class="receipt-total"><span>TOTAL AMOUNT</span><strong>'+money(x.total)+'</strong></div><footer>Thank you for choosing us</footer>';
- const style=document.createElement('style');style.textContent='.dw-simple-receipt{width:560px;padding:34px 38px;background:white;color:#183629;border:2px solid #D6E9FC;border-radius:24px;font-family:Arial,sans-serif}.receipt-top{text-align:center;padding-bottom:18px}.receipt-sub{font-size:11px;letter-spacing:2px;color:#718078;margin-top:6px}.receipt-period{text-align:center;background:#EAF4FF;padding:10px;font-weight:800;color:#0B3B67;margin:5px 0 22px}.receipt-customer{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}.receipt-customer small,.dw-simple-receipt h3,.receipt-total span{font-size:10px;letter-spacing:1px;color:#718078;font-weight:800}.dw-simple-receipt h3{margin:18px 0 8px;font-size:14px!important;letter-spacing:1.2px;color:#0B3B67!important;background:#EAF4FF;padding:9px 12px;border-radius:8px;text-align:left;display:block}.receipt-product,.receipt-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #edf2ee;font-size:13px;color:#173b29}.receipt-product span{font-weight:800;color:#173b29}.receipt-product b,.receipt-row b{color:#173b29;text-align:right}.receipt-total{display:flex;justify-content:space-between;align-items:center;background:#EAF4FF;border-radius:14px;padding:18px 16px;margin-top:16px}.receipt-total strong{font-size:26px;color:#0B3B67}footer{text-align:center;margin-top:24px;padding-top:15px;color:#7a8980;font-size:12px}';
+ const data=advanceBillData(x.c,m),host=document.createElement('div');host.style.cssText='position:fixed;left:-12000px;top:0;width:620px;background:#fff';
+ const receipt=document.createElement('div');receipt.className='dw-advance-receipt';
+ const itemRows=data.rows.map((p,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(p.label)+'</td><td>'+p.dailyPackets+'</td><td>₹'+p.rate.toFixed(2)+' / packet</td><td>₹'+p.amount.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td></tr>').join('');
+ receipt.innerHTML='<div class="adv-greeting">Dear Sir/Madam,</div><div class="adv-title">'+esc(billMonthLabel(m))+' Milk Bill</div><div class="adv-dash">------------------------------------------------------------</div><div class="adv-summary"><span>Customer: <b>'+esc(x.c.name)+'</b></span><span>Bill month: <b>'+esc(billMonthLabel(m))+'</b></span></div><div class="adv-dash">------------------------------------------------------------</div><table class="adv-table"><thead><tr><th>S.No</th><th>Milk Type</th><th>Quantity</th><th>Rate (₹)</th><th>Amount</th></tr></thead><tbody>'+itemRows+'</tbody></table><div class="adv-dash">------------------------------------------------------------</div><div class="adv-calc"><div><span>Monthly milk ('+data.billableDays+' days)</span><b>₹'+(data.milkAmount-data.extraAmount).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+'</b></div><div><span>Previous month extra milk</span><b>₹'+data.extraAmount.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+'</b></div><div><span>Absent adjustment ('+data.previousAbsent+' days)</span><b>−₹'+data.absentCredit.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+'</b></div><div><span>Delivery charge</span><b>₹'+data.delivery.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+'</b></div></div><div class="adv-dash">------------------------------------------------------------</div><div class="adv-total"><span>Total Amount</span><b>₹'+data.total.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+'</b></div><div class="adv-thanks">Thank you!</div>';
+ const style=document.createElement('style');style.textContent='.dw-advance-receipt{width:620px;padding:34px 38px;background:#fff;color:#171717;font-family:Georgia,"Times New Roman",serif;font-size:15px}.adv-greeting,.adv-title{text-align:center;font-weight:bold}.adv-greeting{font-size:18px;margin:0 0 9px}.adv-title{font-size:21px;margin-bottom:12px}.adv-dash{white-space:nowrap;overflow:hidden;text-align:center;color:#333;margin:10px 0;font-size:13px}.adv-summary{display:flex;justify-content:space-between;gap:15px;font-size:13px}.adv-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}.adv-table th,.adv-table td{border:1px solid #333;padding:8px 6px;text-align:left}.adv-table th{font-weight:bold;background:#f7f7f7}.adv-table td:nth-child(n+3){white-space:nowrap}.adv-calc{width:100%;font-size:14px}.adv-calc>div{display:flex;justify-content:space-between;gap:15px;padding:5px 0}.adv-total{display:flex;justify-content:space-between;font-size:19px;font-weight:bold;padding:9px 0;border-top:1px solid #222;border-bottom:3px double #222}.adv-thanks{text-align:center;margin-top:22px;font-weight:bold}';
  host.append(style,receipt);document.body.appendChild(host);
- try{const canvas=await html2canvas(receipt,{backgroundColor:'#fff',scale:2,useCORS:true});const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('Image creation failed');const url=URL.createObjectURL(blob);showReceiptPreview(url,x,m)}catch(err){say('Receipt preview failed: '+err.message)}finally{host.remove()}
+ try{const canvas=await html2canvas(receipt,{backgroundColor:'#fff',scale:2,useCORS:true,logging:false});const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('Image creation failed');showReceiptPreview(URL.createObjectURL(blob),x,m);}catch(err){say('Receipt preview failed: '+err.message)}finally{host.remove()}
 }
 function showReceiptPreview(url,x,m){
  const old=document.getElementById('receiptPreview');if(old)old.remove();
  const modal=document.createElement('div');modal.id='receiptPreview';modal.className='receipt-preview-overlay';
- modal.innerHTML='<div class="receipt-preview-panel dw-two-page-preview"><div class="receipt-preview-head"><div><b>Monthly bill & payment</b><small>'+esc(x.c.name)+' · '+esc(billMonthLabel(m))+'</small></div><button type="button" class="receipt-close">×</button></div><div class="dw-page-viewport"><div class="dw-page-stage"><section class="dw-preview-page dw-page-one"><div class="dw-page-label">PAGE 1 · BILL RECEIPT</div><div class="receipt-preview-image"><img alt="Monthly milk bill receipt preview" src="'+url+'"></div></section><section class="dw-preview-page dw-page-two"><div class="dw-page-label">PAGE 2 · PHONEPE PAYMENT</div><div class="dw-phonepe-card"><div class="dw-phonepe-brand"><span class="dw-phonepe-logo">पे</span><b>PhonePe Payment</b></div><div class="dw-qr-placeholder" style="border:0;background:#fff;padding:8px"><img crossorigin="anonymous" src="assets/phonepe-qr.jpeg" alt="PhonePe payment QR" style="width:100%;height:auto;object-fit:contain;display:block"/></div><div class="dw-pay-number">Pay to mobile number <strong>9603918990</strong></div><div class="dw-pay-name">BUPATI NAVEEN KUMAR</div><p>Scan your QR using PhonePe or any UPI app to pay.</p></div></section></div></div><div class="dw-page-controls"><button type="button" id="dwPrevPage">‹ Receipt</button><div class="dw-page-dots"><button class="dw-dot active" data-page="0" aria-label="Receipt page"></button><button class="dw-dot" data-page="1" aria-label="Payment QR page"></button></div><button type="button" id="dwNextPage">Payment QR ›</button></div><div class="receipt-preview-actions"><button type="button" class="receipt-close secondary">Close</button><button type="button" class="primary" id="shareReceiptNow">Share both pages</button></div><p class="muted dw-preview-note">Swipe left/right or tap the buttons to switch pages. Payment QR image is displayed on the second page.</p></div>';
+ modal.innerHTML='<div class="receipt-preview-panel" style="max-width:680px"><div class="receipt-preview-head"><div><b>Milk bill receipt</b><small>'+esc(x.c.name)+' · '+esc(billMonthLabel(m))+'</small></div><button type="button" class="receipt-close">×</button></div><div style="padding:14px;max-height:70vh;overflow:auto;background:#f5f5f5"><img alt="Milk bill receipt preview" src="'+url+'" style="display:block;width:100%;height:auto;background:#fff"></div><div class="receipt-preview-actions"><button type="button" class="receipt-close secondary">Close</button><button type="button" class="primary" id="shareReceiptNow">Share receipt</button></div></div>';
  document.body.appendChild(modal);
- const stage=modal.querySelector('.dw-page-stage'),pages=modal.querySelectorAll('.dw-preview-page'),dots=modal.querySelectorAll('.dw-dot'),prev=modal.querySelector('#dwPrevPage'),next=modal.querySelector('#dwNextPage');let page=0;
- function showPage(n){page=Math.max(0,Math.min(1,n));stage.style.transform='translateX(-'+(page*50)+'%)';pages.forEach((p,i)=>p.classList.toggle('current',i===page));dots.forEach((d,i)=>d.classList.toggle('active',i===page));prev.disabled=page===0;next.disabled=page===1;prev.style.opacity=page===0?'.45':'1';next.style.opacity=page===1?'.45':'1'}
- prev.onclick=()=>showPage(page-1);next.onclick=()=>showPage(page+1);dots.forEach(d=>d.onclick=()=>showPage(Number(d.dataset.page)));
- let touchStart=0;stage.addEventListener('touchstart',e=>touchStart=e.changedTouches[0].clientX,{passive:true});stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchStart;if(Math.abs(dx)>45)showPage(page+(dx<0?1:-1))},{passive:true});showPage(0);
  function closePreview(){modal.remove();URL.revokeObjectURL(url)}
  modal.querySelectorAll('.receipt-close').forEach(button=>button.onclick=closePreview);modal.addEventListener('click',event=>{if(event.target===modal)closePreview()});
  const shareButton=modal.querySelector('#shareReceiptNow');
- shareButton.disabled=true;shareButton.textContent='Preparing images…';
- const shareFilesPromise=(async()=>{
-  const safe=encodeURIComponent(x.c.name).replaceAll('%','-');
-  const response=await fetch(url),receiptBlob=await response.blob();
-  const paymentPage=modal.querySelector('.dw-page-two');
-  await ensureHtml2Canvas();
-  const paymentCanvas=await html2canvas(paymentPage,{backgroundColor:'#fff',scale:Math.max(3,window.devicePixelRatio||1),useCORS:true,logging:false,imageTimeout:8000});
-  const paymentBlob=await new Promise(resolve=>paymentCanvas.toBlob(resolve,'image/png'));
-  if(!paymentBlob)throw Error('Payment image could not be created');
-  return [
-   new File([receiptBlob],'Doodhwala-'+safe+'-'+m+'-Receipt.png',{type:'image/png'}),
-   new File([paymentBlob],'Doodhwala-'+safe+'-'+m+'-Payment.png',{type:'image/png'})
-  ];
- })();
- let shareFiles=null;
- shareFilesPromise.then(files=>{
-  shareFiles=files;
-  if(!navigator.canShare||!navigator.canShare({files})){shareButton.disabled=false;shareButton.textContent='Share both pages';say('This phone/browser cannot share two images together.');return}
-  shareButton.disabled=false;shareButton.textContent='Share both pages';
- }).catch(err=>{shareButton.disabled=false;shareButton.textContent='Retry preparing images';say('Image preparation failed: '+err.message)});
- shareButton.onclick=function(){
-  if(!navigator.share||!navigator.canShare){say('This browser does not support sharing image files.');return}
-  if(!shareFiles){say('Images are still preparing. Please wait a moment.');return}
-  if(!navigator.canShare({files:shareFiles})){say('This phone/browser cannot share both images together.');return}
-  shareButton.disabled=true;shareButton.textContent='Opening share…';
-  try{
-   const sharePromise=navigator.share({files:shareFiles,title:'Monthly bill and payment images',text:'Milk Bill Receipt'});
-   sharePromise.then(()=>{showPage(0);say('Both images shared together with payment instruction.')}).catch(err=>{if(err.name!=='AbortError')say('Sharing failed: '+err.message)}).finally(()=>{shareButton.disabled=false;shareButton.textContent='Share both pages'});
-  }catch(err){say('Sharing failed: '+err.message);shareButton.disabled=false;shareButton.textContent='Share both pages'}
- };;
+ shareButton.onclick=async()=>{if(!navigator.share||!navigator.canShare){say('This browser does not support sharing image files.');return}shareButton.disabled=true;shareButton.textContent='Preparing…';try{const response=await fetch(url),blob=await response.blob(),safe=x.c.name.replace(/[^a-z0-9-_]+/gi,'-')||'customer',file=new File([blob],'Milk-Bill-'+safe+'-'+m+'.png',{type:'image/png'});if(!navigator.canShare({files:[file]})){say('This browser cannot share image files.');return}await navigator.share({files:[file],title:'Milk Bill Receipt',text:'Milk bill receipt'});}catch(err){if(err.name!=='AbortError')say('Sharing failed: '+err.message)}finally{if(shareButton.isConnected){shareButton.disabled=false;shareButton.textContent='Share receipt'}}};
 }
 async function downloadCustomerBill(x,m){
  try{await ensureHtml2Canvas()}catch(e){say('Bill image library is unavailable. Check your connection and try again.');return}
