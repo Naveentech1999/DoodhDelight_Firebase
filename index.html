@@ -3965,7 +3965,7 @@ function exactReceiptData(x){
   return{label,qtyPerDay,extra,rate,baseQty:qtyPerDay*x.present,baseAmount:qtyPerDay*x.present*rate,extraAmount:extra*rate};
  }).filter(p=>p.qtyPerDay||p.extra);
  const milkAmount=rows.reduce((n,p)=>n+p.baseAmount,0),extraAmount=rows.reduce((n,p)=>n+p.extraAmount,0);
- const deliveryDays=x.present,deliveryRate=3,delivery=deliveryDays*deliveryRate;
+ const deliveryDays=rows.reduce((sum,p)=>sum+p.baseQty,0),deliveryRate=1,delivery=deliveryDays*deliveryRate;
  return{rows,totalDays:x.totalDays,present:x.present,absent:x.absent,extraQty:rows.reduce((n,p)=>n+p.extra,0),milkAmount,extraAmount,deliveryDays,deliveryRate,delivery,total:milkAmount+extraAmount+delivery};
 }
 async function downloadSelectedCustomerReceipt(x,m){
