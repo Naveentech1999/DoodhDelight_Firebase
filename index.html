@@ -658,6 +658,7 @@ header .dw-brand-tagline{display:block;font-size:12px;font-weight:650;font-style
 .managed-customer-fields{grid-template-columns:minmax(0,1fr);gap:9px;margin:0 0 10px}
 .managed-item-edit{grid-template-columns:minmax(0,1fr) 112px;gap:9px;margin:10px 0;padding:10px;border:1px solid #edf1ee;border-radius:11px;background:#f9fbf9}
 .managed-customer-editor .field{border-radius:9px;background:#fff}
+.managed-customer-status{display:flex;align-items:center;gap:9px;padding:11px 12px;margin:10px 0;border:1px solid #d6e9fc;border-radius:10px;background:#f2f8fd;color:#174b6b;font-size:13px;font-weight:700}.managed-customer-status input{width:18px;height:18px;accent-color:#1769B2}
 .managed-customer-save{min-height:42px;margin:10px 0 5px}
 .managed-customer-remove{width:100%;min-height:40px;margin-top:7px}
 @media(max-width:380px){.managed-item-edit{grid-template-columns:minmax(0,1fr) 100px}.managed-customer-editor{padding:10px}}
@@ -3734,7 +3735,7 @@ function buildCustomerGroups(filteredCustomers,allCustomers){
 }
 function renderList(){
  let q=$('search').value.toLowerCase(),f=$('filter').value;
- let arr=db.customers.filter(c=>(c.name+' '+c.location).toLowerCase().includes(q)&&(f==='all'||status(c)===f));
+ let arr=db.customers.filter(c=>c.active!==false&&(c.name+' '+c.location).toLowerCase().includes(q)&&(f==='all'||status(c)===f));
  const groups=buildCustomerGroups(arr,db.customers);
  const groupById=new Map();groups.forEach((g,gi)=>g.customers.forEach((c,ci)=>groupById.set(c.id,{group:g,groupIndex:gi,customerIndex:ci})));
  arr=groups.flatMap(g=>g.customers);
@@ -3880,7 +3881,7 @@ function productBreakdownHtml(products){
 function monthRows(){
  const m=$('month').value,[year,month]=m.split('-').map(Number),daysInMonth=new Date(year,month,0).getDate();
  const dates=Array.from({length:daysInMonth},(_,i)=>m+'-'+String(i+1).padStart(2,'0'));
- return db.customers.map(c=>{
+ return db.customers.filter(c=>c.active!==false).map(c=>{
   let litres=0,amount=0,present=0,absent=0,extraDays=0,returnDays=0,notMarked=0;
   let regularQty=0,extraQty=0,returnedQty=0,extraAmount=0,returnCredit=0,products={},daily=[];
   dates.forEach(d=>{
@@ -4041,17 +4042,23 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.query
 function fillCustomerSelect(){$('billCustomer').innerHTML=db.customers.map(c=>`<option value="${c.id}">${esc(c.name)} — ${esc(c.location)}</option>`).join('')}
 $('date').onchange=()=>{renderList();renderDaily()};$('today').onclick=()=>{$('date').value=todayISO();renderList();renderDaily()};$('search').oninput=renderList;$('filter').onchange=renderList;function renderManagedCustomers(){
  const host=$('managedCustomers');if(!host)return;
- $('managedCustomerCount').textContent=db.customers.length+' customers';
+ $('managedCustomerCount').textContent=db.customers.length+' customers · '+db.customers.filter(c=>c.active!==false).length+' enabled';
  const pairs=Object.keys(db.prices).filter(k=>k.includes('|'));
  const options=selected=>pairs.map(k=>{const p=k.split('|');return '<option value="'+esc(k)+'" '+(k===selected?'selected':'')+'>'+esc(displayProductName({brand:p[0],type:p[1]}))+' · '+esc(p[0])+'</option>'}).join('');
  host.innerHTML=db.customers.map(c=>{
   const products=(c.items||[]).map(it=>'<div class="managed-item-edit"><label>Milk product<select class="field" data-edit-product="'+esc(c.id)+'" data-item-id="'+esc(it.id)+'">'+options(key(it))+'</select></label><label>Daily quantity (packets)<input class="field" type="number" min="0.5" step="0.5" value="'+esc((Number(it.qty||0)*2).toString())+'" data-edit-qty="'+esc(c.id)+'" data-item-id="'+esc(it.id)+'"></label></div>').join('');
-  return '<details class="managed-customer-card" data-managed-id="'+esc(c.id)+'"><summary class="managed-customer-summary"><span class="managed-customer-identity"><b>'+esc(c.name)+'</b><small>'+esc(c.location||'No location')+'</small></span><span class="managed-customer-chevron" aria-hidden="true"></span></summary><div class="managed-customer-editor"><div class="managed-customer-fields"><label>Customer name<input class="field" type="text" maxlength="120" value="'+esc(c.name)+'" data-edit-name="'+esc(c.id)+'"></label><label>Location / address<input class="field" type="text" maxlength="120" value="'+esc(c.location||'')+'" data-edit-location="'+esc(c.id)+'"></label></div>'+products+'<button type="button" class="managed-customer-save" data-save-customer="'+esc(c.id)+'">Save changes</button><button type="button" class="managed-customer-remove" data-remove-customer="'+esc(c.id)+'">Remove customer</button></div></details>';
+  const enabled=c.active!==false;
+  return '<details class="managed-customer-card" data-managed-id="'+esc(c.id)+'"><summary class="managed-customer-summary"><span class="managed-customer-identity"><b>'+esc(c.name)+(enabled?'':' · DISABLED')+'</b><small>'+esc(c.location||'No location')+'</small></span><span class="managed-customer-chevron" aria-hidden="true"></span></summary><div class="managed-customer-editor"><div class="managed-customer-fields"><label>Customer name<input class="field" type="text" maxlength="120" value="'+esc(c.name)+'" data-edit-name="'+esc(c.id)+'"></label><label>Location / address<input class="field" type="text" maxlength="120" value="'+esc(c.location||'')+'" data-edit-location="'+esc(c.id)+'"></label></div><label class="managed-customer-status"><input type="checkbox" data-customer-active="'+esc(c.id)+'" '+(enabled?'checked':'')+'> Customer enabled (uncheck to temporarily disable)</label>'+products+'<button type="button" class="managed-customer-save" data-save-customer="'+esc(c.id)+'">Save changes</button><button type="button" class="managed-customer-remove" data-remove-customer="'+esc(c.id)+'">Remove customer</button></div></details>';
  }).join('')||'<p class="muted">No active customers.</p>';
  host.querySelectorAll('.managed-customer-card').forEach(card=>card.addEventListener('toggle',()=>{
   if(!card.open)return;
   host.querySelectorAll('.managed-customer-card[open]').forEach(other=>{if(other!==card)other.open=false;});
  }));
+ host.querySelectorAll('[data-customer-active]').forEach(input=>input.onchange=()=>{
+  const customer=db.customers.find(x=>x.id===input.dataset.customerActive);if(!customer)return;
+  customer.active=input.checked;save();renderManagedCustomers();renderList();renderDaily();fillCustomerSelect();refreshMetrics();
+  $('existingCustomersSection').open=true;$('existingCustomersFeedback').textContent=customer.name+(customer.active?' enabled.':' temporarily disabled.');
+ });
  host.querySelectorAll('[data-save-customer]').forEach(button=>button.onclick=()=>{
   const customer=db.customers.find(x=>x.id===button.dataset.saveCustomer);if(!customer)return;
   const id=customer.id, name=host.querySelector('[data-edit-name="'+id+'"]').value.trim(), location=host.querySelector('[data-edit-location="'+id+'"]').value.trim();
