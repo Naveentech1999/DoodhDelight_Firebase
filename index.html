@@ -3921,7 +3921,7 @@ function monthHtml(){
  <div class="monthly-grand-total"><div><small>GRAND TOTAL · ALL CUSTOMERS</small><strong>${money(total)}</strong></div><span>✓ Calculated</span></div>`;
 }
 function billMonthLabel(m){const [y,mo]=m.split('-').map(Number);return new Date(y,mo-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'})}
-function advanceBillMonthLabel(m){const [y,mo]=m.split('-').map(Number);return new Date(y,mo,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'})}
+function advanceBillMonthLabel(m){return billMonthLabel(m)}
 function customerBillPrintHtml(x,m){
  const productRows=Object.entries(x.products).map(([k,p])=>{
   const [brand,type]=k.split('|'),label=displayProductName({brand,type});
