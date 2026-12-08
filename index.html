@@ -3964,7 +3964,7 @@ function exactReceiptData(x,m){
  const rows=Object.entries(x.products||{}).map(([k,p])=>{
   const [brand,type]=k.split('|'),label=displayProductName({brand,type});
   const qtyPerDay=x.present>0?(Number(p.regular)||0)/x.present:0;
-  const extra=Number(p.extra)||0,rawRate=Number(p.rate)||0,isSmallPacket=/small/i.test(brand)||/small/i.test(type),rate=isSmallPacket?rawRate:rawRate/2;
+  const extra=Number(p.extra)||0,rawRate=Number(p.rate)||0,isSmallPacket=/small/i.test(brand)||/small/i.test(type),updatedBrandRate=({ 'Heritage|TM':68,'Heritage|CM':68,'Vijaya|TM':66,'Vijaya|CM':66,'Vijaya|SM':70,'Vijaya|WM':82 })[brand+'|'+type],billImageRate=updatedBrandRate??rawRate,rate=isSmallPacket?rawRate:billImageRate/2;
   const billableDays=Math.max(0,nextMonthDays-(Number(x.absent)||0));
   const baseQty=qtyPerDay*billableDays;
   const netQty=Math.max(0,baseQty+extra);
