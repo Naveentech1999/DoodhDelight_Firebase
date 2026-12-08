@@ -3973,7 +3973,7 @@ async function downloadSelectedCustomerReceipt(x,m){
  if(!window.html2canvas){say('Receipt image library unavailable. Check connection and reload.');return}
  const data=exactReceiptData(x),host=document.createElement('div');host.style.cssText='position:fixed;left:-12000px;top:0;width:620px;background:#fff';
  const receipt=document.createElement('div');receipt.className='dw-exact-receipt';
- const itemRows=data.rows.map((p,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(p.label)+'</td><td>'+p.qtyPerDay.toLocaleString('en-IN',{maximumFractionDigits:2})+' Packets</td><td>'+p.rate.toLocaleString('en-IN',{maximumFractionDigits:2})+' - per Packet</td></tr>').join('');
+ const itemRows=data.rows.map((p,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(p.label)+'</td><td>'+p.qtyPerDay.toLocaleString('en-IN',{maximumFractionDigits:2})+' Packets</td><td>₹'+p.rate.toLocaleString('en-IN',{maximumFractionDigits:2})+' per Packet</td></tr>').join('');
  const fmt=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2});
  const calcRows=data.rows.map(p=>'<div class="exact-calc-row"><b>Milk Qty</b><span>:</span><strong>'+data.present+' × '+p.qtyPerDay+' = '+p.baseQty.toLocaleString('en-IN')+' Packets</strong></div><div class="exact-calc-row"><b>Amount</b><span>:</span><strong>'+p.baseQty.toLocaleString('en-IN')+' × '+p.rate+' = '+fmt(p.baseAmount)+'</strong></div>').join('');
  const extraRows=data.rows.filter(p=>p.extra>0).map(p=>'<div class="exact-calc-row"><b>Extra Milk</b><span>:</span><strong>'+p.extra+' × '+p.rate+' = '+fmt(p.extraAmount)+'</strong></div>').join('');
