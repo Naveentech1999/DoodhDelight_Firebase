@@ -3,6 +3,13 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:#17231c;font:15px system-ui,Arial}header{background:#1769B2;color:white;padding:18px}header h1{margin:0;font-size:21px}main{max-width:950px;margin:auto;padding:12px}.bar,.tabs,.actions,.tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.bar{margin:10px 0}.tabs{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0}.tabs button,button{border:1px solid #dce5df;border-radius:9px;background:white;padding:9px 11px;font-weight:650;cursor:pointer}.tabs button{font-size:12px;padding:10px 3px}.tabs .active,.primary{background:#1769B2;color:white;border-color:#1769B2}.field{border:1px solid #dce5df;border-radius:8px;padding:9px;background:white;font:inherit;min-width:0}.card,.customer,.metric{background:white;border:1px solid #dce5df;border-radius:12px;padding:12px;margin:9px 0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.metric{margin:0;background:#EAF4FF}.metric small{color:#637168}.metric b{display:block;font-size:20px;margin-top:3px}.muted{color:#637168;font-size:12px}.hidden{display:none!important}.customer h3{font-size:15px;margin:0}.customer{padding:14px;margin:11px 0;box-shadow:0 1px 3px #1020180b}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.actions button{font-size:14px;padding:11px 8px;border-radius:10px}.actions button.yes{background:#1769B2;color:#fff;border-color:#1769B2}.actions button.no{background:#fff0ee;color:#a33225;border-color:#e8b8b2}.milk-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:stretch;padding:12px 0}.milk-row>div:first-child{grid-column:1/-1;font-weight:700;font-size:14px}.milk-row label{display:block;background:#f6f8f6;border:1px solid #e2e9e4;border-radius:9px;padding:8px;color:#46564c;font-size:11px;font-weight:650}.milk-row .qty{display:block;width:100%;margin-top:5px;padding:9px;font-size:16px;font-weight:700}.milk-row .row-total{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;background:#EAF4FF;color:#175b3b;padding:10px 12px;font-size:13px;font-weight:750}.milk-row .row-total,.milk-row .row-total span{color:#1769B2!important}.milk-row .row-total{background:#EAF4FF!important;border:1px solid #D6E9FC}.customer-total{margin-top:10px;padding-top:9px;border-top:1px solid #edf1ee;font-size:13px}.status{white-space:nowrap}.loc{font-size:12px;color:#637168;margin-top:3px}.actions{margin:9px 0}.actions button{font-size:12px;padding:7px 10px}.yes{background:#1769B2;color:white}.no{background:#a33a2b;color:white}.status{font-size:10px;border-radius:20px;padding:4px 8px;background:#eef1ef}.status.present{background:#EAF4FF;color:#1769B2}.status.absent{background:#fbe8e6;color:#a33225}.product{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;align-items:end;border-top:1px solid #edf1ee;padding:8px 0}.product small{display:block;color:#637168;font-size:11px}.qty{width:65px;padding:7px 3px;border:1px solid #dce5df;border-radius:7px;text-align:center}.pill{font-size:11px;background:#f0f4f1;padding:6px;border-radius:7px;color:#637168}table{border-collapse:collapse;width:100%;font-size:12px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid #dce5df}th{color:#637168}.right{text-align:right}.hidden{display:none!important}.hint{padding:10px;border-radius:9px;background:#fff8e8;border:1px solid #f0dfb7;color:#66522a;font-size:12px;margin:9px 0}.title{font-weight:750;margin:4px 0 8px}.totgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.big{font-size:20px;font-weight:750}.footer{font-size:11px;color:#637168;margin:15px 2px}@media(max-width:600px){.metrics{grid-template-columns:repeat(2,1fr)}main{padding:9px}.product{grid-template-columns:1fr auto auto auto}.qty{width:55px}.customer{padding:10px}}
 
+.dw-metric-action{font:inherit;text-align:left;cursor:pointer;width:100%;border:1px solid #D6E9FC}
+.dw-metric-action:focus-visible{outline:3px solid #8BCBFF;outline-offset:2px}
+.dw-delivery-detail-list{margin-top:12px;display:grid;gap:7px}
+.dw-detail-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 12px;border:1px solid #e3edf7;border-radius:12px;background:#f8fbff}
+.dw-detail-row span{min-width:0;display:grid;gap:3px}
+.dw-detail-row small{font-size:11px;color:#64748b}
+.dw-detail-row strong{white-space:nowrap;color:#1769B2;font-size:13px}
 /* Doodhwala mobile-app refresh */
 :root{--green:#1769B2;--deep:#0B3B67;--mint:#EAF4FF;--ink:#17231c;--muted:#6c7b72;--line:#e4ebe6;--paper:#f4f7f5}
 html{background:var(--paper);scroll-padding-top:80px}
@@ -3421,7 +3428,7 @@ html body #settings #firebaseExportBackup:hover {
  </div>
 </header><main>
 <div class="bar"><label class="muted">Select date</label><input class="field" id="date" type="date"><button id="today">Today</button></div>
-<div class="metrics"><div class="metric"><small>Delivery locations</small><b id="nCustomers">0</b></div><div class="metric"><small>Present</small><b id="nPresent">0</b></div><div class="metric"><small>Absent</small><b id="nAbsent">0</b></div><div class="metric"><small>Net milk today</small><b id="nLitres">0 L</b></div></div>
+<div class="metrics"><div class="metric"><small>Delivery locations</small><b id="nCustomers">0</b></div><div class="metric"><small>Present</small><b id="nPresent">0</b></div><button type="button" class="metric dw-metric-action" data-delivery-detail="absent"><small>Absent · View names</small><b id="nAbsent">0</b></button><button type="button" class="metric dw-metric-action" data-delivery-detail="extra"><small>Extra milk · View names</small><b id="nExtra">0 pkt</b></button><button type="button" class="metric dw-metric-action" data-delivery-detail="returns"><small>Return milk · View names</small><b id="nReturns">0 pkt</b></button><div class="metric"><small>Net milk today</small><b id="nLitres">0 L</b></div></div><div id="deliveryDetailPanel" class="card hidden" aria-live="polite"></div>
 <div class="tabs" style="grid-template-columns:repeat(5,1fr)"><button class="active" data-tab="register">Attendance</button><button data-tab="daily">Daily totals</button><button data-tab="monthly">Monthly bills</button><button data-tab="downloads">Download Bills</button><button data-tab="settings">Prices & backup</button></div>
 <section id="home">
  <div class="ref-page-heading"><div><h2 id="homeGreeting">Good morning 👋</h2><p>Your milk delivery overview</p></div></div>
@@ -3653,7 +3660,7 @@ const net=(c,it)=>Math.max(0,(Number(it.qty)||0)+(Number(getVal(c,it).extra)||0)
 const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 function calcDay(date=$('date').value){let r={litres:0,amount:0,commission:0,payable:0,products:{},present:0,absent:0,brandLitres:{Heritage:0,Vijaya:0,Amul:0,Jersey:0}};let entries=db.days[date]||{};db.customers.forEach(c=>{let e=entries[c.id];if(e?.status==='present'){r.present++;c.items.forEach(it=>{let v=e.items?.[it.id]||{extra:0,returns:0},q=Math.max(0,(Number(it.qty)||0)+(Number(v.extra)||0)-(Number(v.returns)||0)),a=q*(isPacketItem(it)?2:1)*price(it,date),k=key(it),brand=isSmallMilk(it)||isCurd(it)?'Heritage':it.brand;if(!isCurd(it))r.litres+=q;r.amount+=a;if(!isCurd(it))r.commission+=q*db.commission;if(Object.prototype.hasOwnProperty.call(r.brandLitres,brand)&&!isCurd(it)&&!isSmallMilk(it))r.brandLitres[brand]+=q;if(!r.products[k])r.products[k]={qty:0,amount:0};r.products[k].qty+=q;r.products[k].amount+=a})}else if(e?.status==='absent')r.absent++});r.payable=r.amount-r.commission;return r}
-function refreshMetrics(){let t=calcDay();$('nCustomers').textContent=db.customers.length;$('nPresent').textContent=t.present;$('nAbsent').textContent=t.absent;$('nLitres').textContent=t.litres.toFixed(2)+' L'}
+function refreshMetrics(){let t=calcDay();$('nCustomers').textContent=db.customers.filter(c=>c.active!==false).length;$('nPresent').textContent=t.present;$('nAbsent').textContent=t.absent;$('nLitres').textContent=t.litres.toFixed(2)+' L';const activity=getDeliveryDetailData($('date').value||todayISO());$('nExtra').textContent=activity.extraPackets+' pkt';$('nReturns').textContent=activity.returnedPackets+' pkt';}
 function displayProductName(it){if(isCurd(it))return 'Heritage Curd packet';if(isSmallMilk(it))return 'Heritage Small packet';return it.brand+' '+it.type;}
 function applyKbr1PacketCustomerUpdate(){
  if(!Array.isArray(db.customers))return false;
@@ -3852,6 +3859,41 @@ function getMilkActivityForDate(date){
  result.extraPackets=Math.round(result.extraPackets);
  result.returnedPackets=Math.round(result.returnedPackets);
  return result;
+}
+function getDeliveryDetailData(date){
+ const entries=db.days?.[date]||{};
+ const result={absent:[],extra:[],returns:[],extraPackets:0,returnedPackets:0};
+ db.customers.filter(c=>c.active!==false).forEach(customer=>{
+  const entry=entries[customer.id];
+  if(entry?.status==='absent'){result.absent.push(customer);return;}
+  if(entry?.status!=='present')return;
+  (customer.items||[]).forEach(item=>{
+   const adjustment=entry.items?.[item.id]||{};
+   const extra=Math.round(Math.max(0,Number(adjustment.extra)||0)*2);
+   const returned=Math.round(Math.max(0,Number(adjustment.returns)||0)*2);
+   if(extra){result.extra.push({customer,item,quantity:extra});result.extraPackets+=extra;}
+   if(returned){result.returns.push({customer,item,quantity:returned});result.returnedPackets+=returned;}
+  });
+ });
+ return result;
+}
+function showDeliveryDetail(type){
+ const panel=$('deliveryDetailPanel');if(!panel)return;
+ const data=getDeliveryDetailData($('date').value||todayISO());
+ const date=$('date').value||todayISO();
+ const title=type==='absent'?'Absent customers':type==='extra'?'Extra milk taken':'Returned milk';
+ let rows='';
+ if(type==='absent'){
+  rows=data.absent.map(c=>'<div class="dw-detail-row"><span><b>'+esc(c.name)+'</b><small>'+esc(c.location||'No location')+'</small></span><strong>Absent</strong></div>').join('');
+ }else{
+  const list=type==='extra'?data.extra:data.returns;
+  rows=list.map(x=>'<div class="dw-detail-row"><span><b>'+esc(x.customer.name)+'</b><small>'+esc(x.customer.location||'No location')+' · '+esc(displayProductName(x.item))+'</small></span><strong>'+x.quantity+' pkt</strong></div>').join('');
+ }
+ const total=type==='absent'?data.absent.length:type==='extra'?data.extraPackets:data.returnedPackets;
+ panel.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="title">'+title+'</div><div class="muted" style="font-size:12px">'+new Date(date+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})+' · '+total+(type==='absent'?' customers':' packets')+'</div></div><button type="button" data-close-delivery-detail aria-label="Close details">✕</button></div><div class="dw-delivery-detail-list">'+(rows||'<p class="muted">No '+(type==='absent'?'absent customers':type==='extra'?'extra milk entries':'returned milk entries')+' for this date.</p>')+'</div>';
+ panel.classList.remove('hidden');
+ panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+ panel.querySelector('[data-close-delivery-detail]').onclick=()=>panel.classList.add('hidden');
 }
 function renderMilkActivitySummary(){
  const host=$('milkActivitySummary'),history=$('milkActivityHistory');
@@ -4097,7 +4139,7 @@ function bindMonthlyCharges(){
 function printPage(title,body){let w=window.open('','_blank');if(!w){say('Allow pop-ups to print or save PDF');return}w.document.write('<html><head><title>'+esc(title)+'</title><style>body{font:13px Arial;padding:24px}.bill-page{page-break-after:always;break-after:page}.bill-page:last-child{page-break-after:auto;break-after:auto}table{width:100%;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid #ddd;text-align:left}h1{color:#1769B2}</style></head><body><h1>'+esc(title)+'</h1>'+body+'</body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),300)}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['register','daily','monthly','downloads','settings'].forEach(id=>document.getElementById(id)?.classList.toggle('hidden',id!==b.dataset.tab));if(b.dataset.tab==='daily')renderDaily();if(b.dataset.tab==='settings')renderPrices();if(b.dataset.tab==='monthly')fillCustomerSelect();if(b.dataset.tab==='downloads'){ $('downloadMonth').value=$('month').value;renderDownloadBills()}});
 function fillCustomerSelect(){$('billCustomer').innerHTML=db.customers.map(c=>`<option value="${c.id}">${esc(c.name)} — ${esc(c.location)}</option>`).join('')}
-$('date').onchange=()=>{renderList();renderDaily()};$('today').onclick=()=>{$('date').value=todayISO();renderList();renderDaily()};$('search').oninput=renderList;$('filter').onchange=renderList;function renderManagedCustomers(){
+$('date').onchange=()=>{renderList();renderDaily();refreshMetrics();$('deliveryDetailPanel')?.classList.add('hidden')};$('today').onclick=()=>{$('date').value=todayISO();renderList();renderDaily();refreshMetrics();$('deliveryDetailPanel')?.classList.add('hidden')};document.querySelectorAll('[data-delivery-detail]').forEach(button=>button.onclick=()=>showDeliveryDetail(button.dataset.deliveryDetail));$('search').oninput=renderList;$('filter').onchange=renderList;function renderManagedCustomers(){
  const host=$('managedCustomers');if(!host)return;
  $('managedCustomerCount').textContent=db.customers.length+' customers · '+db.customers.filter(c=>c.active!==false).length+' enabled';
  const pairs=Object.keys(db.prices).filter(k=>k.includes('|'));
